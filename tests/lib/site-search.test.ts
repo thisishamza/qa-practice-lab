@@ -49,12 +49,25 @@ describe('searchSite', () => {
     expect(perf).toBeDefined()
   })
 
+  it('matches glossary terms for QA vocabulary queries', () => {
+    const cleanMode = searchSite('clean mode').find((group) => group.type === 'glossary')
+    expect(cleanMode?.results.map((result) => result.id)).toContain('glossary-clean-mode')
+
+    const bugHunt = searchSite('bug hunt').find((group) => group.type === 'glossary')
+    expect(bugHunt?.results.map((result) => result.id)).toContain('glossary-bug-hunt-mode')
+
+    const testing = searchSite('testing')
+    const glossaryGroup = testing.find((group) => group.type === 'glossary')
+    expect(glossaryGroup).toBeDefined()
+    expect(glossaryGroup?.results.length).toBeGreaterThan(0)
+  })
+
   it('caps each group at four results and reports group labels', () => {
     const groups = searchSite('a')
 
     for (const group of groups) {
       expect(group.results.length).toBeLessThanOrEqual(4)
-      expect(['Exercises', 'Guides', 'Labs', 'Practice app']).toContain(group.label)
+      expect(['Exercises', 'Guides', 'Labs', 'Practice app', 'Glossary']).toContain(group.label)
     }
   })
 

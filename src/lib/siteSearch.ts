@@ -6,8 +6,9 @@
 
 import { scenarios } from '../data/scenarios'
 import { guides } from '../data/guides'
+import { GLOSSARY_TERMS } from '../data/glossary'
 
-export type SearchResultType = 'exercise' | 'guide' | 'lab' | 'store'
+export type SearchResultType = 'exercise' | 'guide' | 'lab' | 'store' | 'glossary'
 
 export interface SearchResult {
   id: string
@@ -48,6 +49,7 @@ const GROUP_LABELS: Record<SearchResultType, string> = {
   guide: 'Guides',
   lab: 'Labs',
   store: 'Practice app',
+  glossary: 'Glossary',
 }
 
 /** Per-type caps keep the panel scannable; the catalogue remains the exhaustive index. */
@@ -68,6 +70,7 @@ export function searchSite(query: string): SearchResultGroup[] {
     guide: [],
     lab: [],
     store: [],
+    glossary: [],
   }
 
   const tokens = needle.split(/\s+/).filter(Boolean)
@@ -132,6 +135,21 @@ export function searchSite(query: string): SearchResultGroup[] {
     )
   }
 
+  for (const term of GLOSSARY_TERMS) {
+    consider(
+      'glossary',
+      {
+        id: `glossary-${term.term.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        type: 'glossary',
+        title: term.term,
+        context: term.short,
+        to: '/guides/glossary',
+      },
+      term.term,
+      [term.short, ...term.keywords].join(' '),
+    )
+  }
+
   for (const lab of LAB_DESTINATIONS) {
     consider(
       'lab',
@@ -163,7 +181,7 @@ export function searchSite(query: string): SearchResultGroup[] {
   }
 
   const groups: SearchResultGroup[] = []
-  for (const type of ['exercise', 'guide', 'lab', 'store'] as const) {
+  for (const type of ['exercise', 'guide', 'lab', 'store', 'glossary'] as const) {
     const matches = grouped[type]
       .sort((a, b) => b.score - a.score)
       .slice(0, MAX_PER_TYPE)

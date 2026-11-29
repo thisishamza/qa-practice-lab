@@ -14,6 +14,7 @@ import { StatusTag } from '../components/ui/Tag'
 import { Meta } from '../components/ui/Meta'
 import { Icon } from '../components/ui/Icon'
 import { NextStepPanel } from '../features/dashboard/NextStepPanel'
+import { GlossaryList } from '../features/guides/GlossaryList'
 
 export function DashboardPage() {
   useDocumentTitle('Dashboard')
@@ -69,6 +70,7 @@ export function DashboardPage() {
               <Icon name="bug" size={16} />
             </Link>
           </div>
+          <GlossaryList />
         </div>
       </section>
 

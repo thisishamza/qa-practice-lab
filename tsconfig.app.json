@@ -47,7 +47,8 @@
     "tests/lib/sql-client.test.ts",
     "tests/database/exercise-workspace.test.tsx",
     "tests/pages/topbar-cart-visibility.test.tsx",
-    "tests/pages/login-signin.test.tsx"
+    "tests/pages/login-signin.test.tsx",
+    "tests/pages/glossary-page.test.tsx"
   ],
   "exclude": [
     "src/server"

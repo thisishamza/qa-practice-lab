@@ -85,6 +85,7 @@ const AdminInventoryPage = lazy(() =>
 )
 const AboutPage = lazy(() => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })))
 const GuidesPage = lazy(() => import('../pages/GuidesPage').then((m) => ({ default: m.GuidesPage })))
+const GlossaryPage = lazy(() => import('../pages/GlossaryPage').then((m) => ({ default: m.GlossaryPage })))
 const GuideDetailPage = lazy(() =>
   import('../pages/GuideDetailPage').then((m) => ({ default: m.GuideDetailPage })),
 )
@@ -119,6 +120,7 @@ export function App() {
                 <Route path="scenarios" element={<ScenariosPage />} />
                 <Route path="scenarios/:scenarioId" element={<ScenarioDetailPage />} />
                 <Route path="guides" element={<GuidesPage />} />
+                <Route path="guides/glossary" element={<GlossaryPage />} />
                 <Route path="guides/:guideId" element={<GuideDetailPage />} />
                 <Route path="api-reference" element={<ApiReferencePage />} />
                 <Route path="api-lab" element={<ApiLabPage />} />
