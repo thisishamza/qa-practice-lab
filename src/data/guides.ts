@@ -955,6 +955,124 @@ export const guides: Guide[] = [
     ],
     relatedScenarioIds: ['event-duplicate-payment', 'event-retry-storm', 'event-out-of-order'],
   },
+  {
+    id: 'guide-qa-foundations',
+    title: 'What is QA? Foundations before the first bug hunt',
+    trackId: 'manual-testing',
+    level: 'beginner',
+    readingMinutes: 8,
+    summary:
+      'The vocabulary and mental model a first-time tester needs before hunting a defect: testing, verification vs validation, defect vs failure, severity vs priority, and the lab terms used from here on.',
+    introduction: [
+      'A practice lab is only useful if the learner knows what the words mean. This is the on-ramp: it defines the small vocabulary the rest of the lab assumes, in plain language.',
+      'Testing is asking the product questions with procedures you can run, observe and repeat. A bug is the gap between expected behaviour and actual behaviour; a failure is the observable run that makes that gap visible.',
+    ],
+    concepts: [
+      {
+        term: 'Testing',
+        explanation:
+          'The deliberate, structured process of comparing what a product does against what it should do, using checks you can run and repeat.',
+      },
+      {
+        term: 'Verification',
+        explanation:
+          'Did we build the thing right? Checking the implementation against the requirements or specification.',
+      },
+      {
+        term: 'Validation',
+        explanation:
+          'Did we build the right thing? Checking the product against the user need, need or acceptance criteria.',
+      },
+      {
+        term: 'Defect',
+        explanation:
+          'The underlying gap between expected and actual behaviour — the cause that a tester can observe through a failure.',
+      },
+      {
+        term: 'Failure',
+        explanation:
+          'The observable runtime behaviour that contradicts the expected behaviour; the event a tester noticed and can describe.',
+      },
+      {
+        term: 'Severity',
+        explanation:
+          'How serious the impact is on its own: how many users are affected, how critical the function, how visible the breakage.',
+      },
+      {
+        term: 'Priority',
+        explanation:
+          'What to fix first and in what order: urgency, risk, effort and dependencies.',
+      },
+      {
+        term: 'Bug hunt',
+        explanation:
+          'A deliberate, time-boxed search for a defect, usually against a clean baseline with one seeded defect to find.',
+      },
+      {
+        term: 'Clean mode',
+        explanation:
+          'The run of the fictional app with no seeded defect — the baseline a bug-hunt compares against.',
+      },
+      {
+        term: 'Bug-hunt mode',
+        explanation:
+          'The run of the app with a seeded defect, kept locked until a report or an explicit give-up.',
+      },
+      {
+        term: 'Report',
+        explanation:
+          'The structured bug report: title, environment, preconditions, steps, expected, actual, severity, priority, reproducibility.',
+      },
+    ],
+    examples: [
+      {
+        title: 'First-hunt charter',
+        description:
+          'A charter turns the vocabulary into an investigation before the first hunt.',
+        language: 'text',
+        code: 'Area: cart\nRisk: quantity arithmetic\nQuestion: does re-adding an item accumulate quantity?\nTime box: 25 minutes\nEvidence: add to cart, adjust quantity, add again',
+      },
+    ],
+    steps: [
+      {
+        title: 'Read the vocabulary',
+        detail:
+          'Skim this guide first: testing, verification vs validation, defect vs failure, severity vs priority and the hunt terms.',
+      },
+      {
+        title: 'Learn the expected behaviour',
+        detail:
+          'Read the exercise objective in clean mode, where the fictional app behaves correctly.',
+      },
+      {
+        title: 'Start a bug hunt',
+        detail:
+          'Switch the same session to bug-hunt mode with a seeded defect and look for the behaviour that differs.',
+      },
+      {
+        title: 'File a structured report',
+        detail:
+          'Describe steps, expected and actual behaviour, severity and priority, and reproduce it.',
+      },
+      {
+        title: 'Review the outcome',
+        detail:
+          'Read the score, verdict and solution that the lab returns for your report.',
+      },
+    ],
+    expectedResults: [
+      'You can explain testing, verification vs validation, defect vs failure, severity vs priority.',
+      'You can use the lab terms — track, scenario, hunt, clean mode, bug-hunt mode, report, reveal — without guessing.',
+      'You have completed one clean run and one bug hunt before filing the first report.',
+    ],
+    commonMistakes: [
+      'Hunting before learning what “expected” means in the first place.',
+      'Confusing severity (how bad the impact is) with priority (what to fix first).',
+      'Treating a clean-mode pass as evidence that no defect exists, without running the hunt.',
+      'Writing a report without reproducible steps, which blocks the evaluation.',
+    ],
+    relatedScenarioIds: ['manual-cart-add-quantity'],
+  },
 ]
 
 export const guidesById = new Map(guides.map((guide) => [guide.id, guide]))

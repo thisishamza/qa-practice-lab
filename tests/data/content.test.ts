@@ -233,6 +233,31 @@ describe('guides', () => {
       expect(guide.commonMistakes.length).toBeGreaterThan(0)
     }
   })
+
+  it('ships the QA foundations on-ramp guide with the core vocabulary', () => {
+    const guide = guides.find((entry) => entry.id === 'guide-qa-foundations')
+    expect(guide, 'guide-qa-foundations missing').toBeDefined()
+    expect(guide?.trackId).toBe('manual-testing')
+    expect(guide?.level).toBe('beginner')
+    expect(guide?.introduction.length).toBeGreaterThan(0)
+    expect(guide?.concepts.map((concept) => concept.term)).toEqual(
+      expect.arrayContaining([
+        'Testing',
+        'Verification',
+        'Validation',
+        'Defect',
+        'Failure',
+        'Severity',
+        'Priority',
+        'Bug hunt',
+        'Clean mode',
+        'Bug-hunt mode',
+        'Report',
+      ]),
+    )
+    expect(guide?.expectedResults.length).toBeGreaterThan(0)
+    expect(guide?.commonMistakes.length).toBeGreaterThan(0)
+  })
 })
 
 describe('demo data', () => {

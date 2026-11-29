@@ -46,6 +46,32 @@ export function DashboardPage() {
         }
       />
 
+      <section className="content-section" aria-labelledby="new-to-qa-title">
+        <SectionHeader
+          id="new-to-qa-title"
+          title="New to QA? Start here"
+          description="If you are new to testing, build the vocabulary before the first bug hunt — what testing means, what a defect and a failure are, and how severity differs from priority."
+        />
+        <div className="panel next-step-panel">
+          <h3 className="next-step-title">What is QA, and how does this lab hunt bugs?</h3>
+          <p className="panel-note">
+            A bug is the gap between expected and actual behaviour; a failure is what you observe
+            when that gap shows up. Read the foundations before hunting, or jump straight to the
+            first hunt.
+          </p>
+          <div className="button-row">
+            <Link className="button" to="/guides/guide-qa-foundations">
+              Read the foundations guide
+              <Icon name="book" size={16} />
+            </Link>
+            <Link className="button button-secondary" to="/scenarios/manual-cart-add-quantity">
+              Jump to the first hunt
+              <Icon name="bug" size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <NextStepPanel />
 
       <section className="content-section" aria-labelledby="curriculum-title">
