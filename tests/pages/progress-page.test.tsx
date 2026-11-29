@@ -270,6 +270,11 @@ describe('ProgressDashboard — honest zero state', () => {
     expect(html).toContain('—')
   })
 
+  it('does not claim a report was submitted on a fresh guest profile', () => {
+    expect(html).toContain('No reports submitted yet')
+    expect(html).not.toContain('You have submitted at least one report on 0 of')
+  })
+
   it('explains guest progress is temporary', () => {
     expect(html).toContain('Guest progress')
     expect(html).toContain('expires')
@@ -331,6 +336,43 @@ describe('ProgressDashboard — populated state', () => {
     for (const defect of ['CATALOGUE-001', 'CART-001', 'PRICING-001', 'CHECKOUT-001', 'AUTHZ-001']) {
       expect(html).not.toContain(defect)
     }
+  })
+})
+
+describe('ProgressDashboard — count taxonomy', () => {
+  const data = readyData({
+    hunts: [
+      ...readyData().hunts,
+      {
+        huntId: 'sql-select-basics',
+        title: 'Select the right rows',
+        status: 'submitted',
+        discovered: false,
+        bestScore: 90,
+        hintsUsed: 0,
+        attempts: 1,
+        lastSubmittedAt: '2026-11-16T11:00:00.000Z',
+      },
+    ],
+  })
+  const html = renderDashboard({
+    status: 'ready',
+    data,
+    refreshing: false,
+    onRefresh: () => {},
+  })
+
+  it('separates bug-hunt reports from lab answers', () => {
+    expect(html).toContain('Bug hunts with a report:')
+    expect(html).toContain('1 of 7')
+    expect(html).toContain('Lab exercises answered:')
+    expect(html).toContain('1 of 1')
+  })
+
+  it('explains how the counts fit together', () => {
+    expect(html).toContain('How the counts fit together')
+    expect(html).toContain('7 bug hunts + 1 scored lab exercise = 8 attemptable exercises')
+    expect(html).toContain('not each distinct defect id')
   })
 })
 

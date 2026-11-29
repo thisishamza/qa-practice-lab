@@ -85,7 +85,38 @@ export function ScenarioDetailPage() {
         {category ? <span className="meta-item">{category.name}</span> : null}
       </div>
 
-      <div className="detail-layout">
+      <div className="detail-layout scenario-layout">
+        <div className="detail-action">
+          {scenario.huntId ? (
+            <>
+              <HuntLaunchPanel scenario={scenario} />
+              <Link className="button button-secondary scenario-lab-link" to={labUrl}>
+                <Icon name="api" size={16} />
+                Open in API Lab
+              </Link>
+            </>
+          ) : scenario.runnable ? (
+            <div className="panel">
+              <h2>Run this exercise</h2>
+              <p>
+                Everything you need is built in: open the API Lab and send{' '}
+                <code>GET /api/v1/products?perPage=3&amp;sort=price_asc</code>, then vary one
+                parameter at a time and compare what you see with the documented contract in the{' '}
+                <Link to="/api-reference">API Reference</Link>.
+              </p>
+              <Link className="button" to={labUrl}>
+                <Icon name="api" size={16} />
+                Open in API Lab
+              </Link>
+            </div>
+          ) : (
+            <Callout tone="warning" title="This exercise is not runnable yet">
+              The description, objectives, and prerequisites are reviewable now. A launch
+              control, target environment, and scoring will be added in a later phase.
+            </Callout>
+          )}
+        </div>
+
         <div className="detail-main">
           <section className="content-section" aria-labelledby="scenario-overview">
             <SectionHeader id="scenario-overview" title="Scenario overview" />
@@ -271,35 +302,6 @@ export function ScenarioDetailPage() {
               ]}
             />
           </div>
-
-          {scenario.huntId ? (
-            <>
-              <HuntLaunchPanel scenario={scenario} />
-              <Link className="button button-secondary scenario-lab-link" to={labUrl}>
-                <Icon name="api" size={16} />
-                Open in API Lab
-              </Link>
-            </>
-          ) : scenario.runnable ? (
-            <div className="panel">
-              <h2>Run this exercise</h2>
-              <p>
-                Everything you need is built in: open the API Lab and send{' '}
-                <code>GET /api/v1/products?perPage=3&amp;sort=price_asc</code>, then vary one
-                parameter at a time and compare what you see with the documented contract in the{' '}
-                <Link to="/api-reference">API Reference</Link>.
-              </p>
-              <Link className="button" to={labUrl}>
-                <Icon name="api" size={16} />
-                Open in API Lab
-              </Link>
-            </div>
-          ) : (
-            <Callout tone="warning" title="This exercise is not runnable yet">
-              The description, objectives, and prerequisites are reviewable now. A launch
-              control, target environment, and scoring will be added in a later phase.
-            </Callout>
-          )}
 
           {relatedScenarios.length > 0 ? (
             <div className="panel">

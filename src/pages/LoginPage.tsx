@@ -2,13 +2,17 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
 import { fetchAccounts } from '../features/auth/api'
+import {
+  TRAINING_CREDENTIALS_URL,
+  trainingPasswordFor,
+} from '../features/auth/trainingAccounts'
+import { DemoAccountsPanel } from '../features/auth/DemoAccountsPanel'
 import type { DemoAccount } from '../shared/commerce'
 import { Breadcrumbs } from '../components/ui/PageChrome'
 import { PageHeader } from '../components/ui/PageHeader'
 import { LoadingState, ErrorState } from '../components/ui/States'
 import { Callout } from '../components/ui/Callout'
 import { Button } from '../components/ui/Button'
-import { Tag } from '../components/ui/Tag'
 import { Icon } from '../components/ui/Icon'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -30,7 +34,9 @@ export function LoginPage() {
   const [errors, setErrors] = useState<Record<string, string>>(initialErrors)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<ReactNode>(null)
+  const [filledNotice, setFilledNotice] = useState('')
   const passwordRef = useRef<HTMLInputElement>(null)
+  const submitRef = useRef<HTMLButtonElement>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
 
   const [accounts, setAccounts] = useState<DemoAccount[] | null>(null)
@@ -100,14 +106,18 @@ export function LoginPage() {
     )
   }
 
-  function fillEmail(nextEmail: string) {
-    setEmail(nextEmail)
-    setErrors((prev) => {
-      const copy = { ...prev }
-      delete copy.email
-      return copy
-    })
-    passwordRef.current?.focus()
+  function fillAccount(account: DemoAccount) {
+    const password = trainingPasswordFor(account.email)
+    setEmail(account.email)
+    setPassword(password ?? '')
+    setErrors({})
+    setNotice(null)
+    setFilledNotice(
+      password
+        ? `Filled the sign-in form for ${account.name}. Select Sign in to continue.`
+        : `Filled the email for ${account.name}. Its training password is not listed here.`,
+    )
+    requestAnimationFrame(() => submitRef.current?.focus())
   }
 
   const signedIn = customer !== null
@@ -158,8 +168,16 @@ export function LoginPage() {
             <fieldset className="checkout-fieldset">
               <legend className="checkout-legend">Sign in</legend>
               <p className="checkout-hint">
-                Use one of the fictional demo accounts. Passwords are documented in the project
-                README (training-only) and must never be used for any real service.
+                Use one of the fictional demo accounts. The passwords are public training
+                fixtures — listed beside each account and in the{' '}
+                <a href={TRAINING_CREDENTIALS_URL} target="_blank" rel="noreferrer">
+                  project README
+                </a>
+                . Never use them for any real service.
+              </p>
+
+              <p className="sr-only" role="status">
+                {filledNotice}
               </p>
 
               {notice ? <div role="alert">{notice}</div> : null}
@@ -245,66 +263,19 @@ export function LoginPage() {
                 ) : null}
               </div>
 
-              <Button type="submit" disabled={busy}>
+              <Button type="submit" ref={submitRef} disabled={busy}>
                 <Icon name="lock" size={16} />
                 {busy ? 'Signing in…' : 'Sign in'}
               </Button>
             </fieldset>
           </form>
 
-          <aside className="demo-accounts" aria-label="Demo accounts">
-            <h2 className="demo-accounts-title">Demo accounts</h2>
-            <p className="demo-accounts-hint">
-              Fictional accounts for practising sign-in, session handling and access control. No
-              real people, addresses or credentials exist here.
-            </p>
-
-            {accountsError ? (
-              <p className="demo-accounts-error" role="alert">
-                {accountsError}{' '}
-                <button
-                  type="button"
-                  className="demo-accounts-retry"
-                  onClick={() => setAccountsAttempt((value) => value + 1)}
-                >
-                  Try again
-                </button>
-              </p>
-            ) : null}
-
-            {!accounts && !accountsError ? (
-              <p className="demo-accounts-hint">Loading demo accounts…</p>
-            ) : null}
-
-            <ul className="demo-account-list">
-              {accounts?.map((account) => (
-                <li key={account.email} className="demo-account">
-                  <div className="demo-account-main">
-                    <span className="demo-account-name">{account.name}</span>
-                    <span className="demo-account-email">{account.email}</span>
-                  </div>
-                  <div className="demo-account-meta">
-                    <Tag tone={account.role === 'staff' ? 'in-design' : 'neutral'}>
-                      {account.role === 'staff' ? 'Staff' : 'Customer'}
-                    </Tag>
-                    {account.status === 'suspended' ? (
-                      <Tag tone="warn">Suspended</Tag>
-                    ) : (
-                      <Tag tone="ready">Active</Tag>
-                    )}
-                  </div>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => fillEmail(account.email)}>
-                    Use this email
-                  </Button>
-                </li>
-              ))}
-            </ul>
-            <p className="demo-accounts-hint">
-              Passwords are listed in the project README under “Training-only synthetic login
-              credentials”. A suspended account is expected to be refused — that is part of the
-              practice exercise.
-            </p>
-          </aside>
+          <DemoAccountsPanel
+            accounts={accounts}
+            accountsError={accountsError}
+            onRetry={() => setAccountsAttempt((value) => value + 1)}
+            onUseAccount={fillAccount}
+          />
         </div>
       ) : null}
     </div>

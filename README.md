@@ -238,12 +238,14 @@ intentionally public. Never reuse them anywhere.**
 | Dana Reyes | `dana.reyes@example.com` | `demo-dana-1004` | Customer | **Suspended** (sign-in is refused with `403 account_suspended` — an intended practice case) |
 | Rowan Ellison | `rowan.ellison@example.com` | `demo-rowan-9001` | Staff | Active |
 
-The login page (`/login`) lists the same accounts (name, email, role, status — never any
-credential material) and fills the email field for you. Passwords are PBKDF2-HMAC-SHA256
-digests (100,000 iterations, fixed salts) seeded by `db/migrations/0005_customers.sql`; the API
-never returns hashes or raw tokens in any response. Customer A/B isolation is the point of the
-exercise: sign in as Amara in one browser and Ben in another — neither can read the other's
-orders, and URL/id tampering is refused with a concealed `404 not_found`.
+The login page (`/login`) lists the same accounts (name, email, role, status) and shows each
+public training password beside its account; **Use this account** fills both fields so sign-in
+can be completed without leaving the product. The passwords are intentionally public training
+fixtures, not secrets. Passwords are PBKDF2-HMAC-SHA256 digests (100,000 iterations, fixed
+salts) seeded by `db/migrations/0005_customers.sql`; the API never returns hashes or raw tokens
+in any response (the account directory stays credential-free). Customer A/B isolation is the
+point of the exercise: sign in as Amara in one browser and Ben in another — neither can read the
+other's orders, and URL/id tampering is refused with a concealed `404 not_found`.
 
 **Identity architecture (read this before testing authZ):**
 
@@ -291,8 +293,10 @@ Then open:
 - **http://localhost:5173** — Vite dev server with HMR
 - **http://localhost:8788** — Wrangler Pages dev server, serving the built app and `/api`
 
-Vite proxies `/api` to the Wrangler server on port 8788. The health card on the home page turns
-green only after the local D1 migration has been applied.
+Vite proxies only the `/api/` namespace (trailing slash required) to the Wrangler server on port
+8788. The `/api-lab` and `/api-reference` client routes are not proxied, so they render through
+Vite like every other SPA route. The health card on the home page turns green only after the
+local D1 migration has been applied.
 
 ## Commands
 
@@ -940,4 +944,8 @@ build limits, D1 daily reads/writes and per-invocation query limits). Do not add
 - **Port already in use:** Vite is fixed to 5173 (`strictPort`) and Wrangler to 8788. Stop the
   other process instead of changing only one side, or the Vite proxy will point at the wrong API.
 - **API works on 8788 but not through Vite:** confirm the `dev` script started both processes and
-  that `vite.config.ts` still proxies `/api` to `http://127.0.0.1:8788`.
+  that `vite.config.ts` proxies `^/api/` (not a bare `/api` prefix) to `http://127.0.0.1:8788`.
+- **`/api-lab` or `/api-reference` is blank under `npm run dev`:** the Vite proxy matcher is
+  capturing the client route. It must match only `/api/` (with the trailing slash or as the regex
+  `^/api/`); a bare `/api` key also forwards `/api-lab` and `/api-reference` to Wrangler's stale
+  `dist/index.html` fallback.

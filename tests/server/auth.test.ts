@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { app } from '../../src/server/app'
+import { TRAINING_PASSWORDS } from '../../src/features/auth/trainingAccounts'
 import { createMigratedD1, type MigratedD1 } from '../helpers/fake-d1'
 
 function sha256Hex(value: string): string {
@@ -134,6 +135,22 @@ describe('GET /api/v1/auth/accounts', () => {
     expect(body.data.map((a) => a.email)).toContain(AMARA.email)
     expect(body.data.find((a) => a.email === DANA.email)?.status).toBe('suspended')
     expect(body.data.find((a) => a.email === ROWAN.email)?.role).toBe('staff')
+  })
+})
+
+describe('public training credentials (login-page fixtures)', () => {
+  it('authenticates every mapped account, and refuses only the suspended one', async () => {
+    const migrated = createMigratedD1()
+    for (const [email, password] of Object.entries(TRAINING_PASSWORDS)) {
+      const response = await login(migrated, email, password)
+      if (email === DANA.email) {
+        expect(response.status).toBe(403)
+        const body = (await response.json()) as { error?: string }
+        expect(body.error).toBe('account_suspended')
+      } else {
+        expect(response.status).toBe(200)
+      }
+    }
   })
 })
 

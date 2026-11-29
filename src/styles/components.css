@@ -1051,6 +1051,34 @@
   font-size: 0.9rem;
 }
 
+/* Scenario detail: the launch/action panel is the primary action, so it
+   sits above the facts on desktop and before the long lesson column on
+   narrow screens. Other detail pages keep the base .detail-layout order. */
+.scenario-layout {
+  grid-template-areas:
+    "main action"
+    "main aside";
+}
+
+.scenario-layout .detail-main {
+  grid-area: main;
+}
+
+.scenario-layout .detail-action {
+  grid-area: action;
+}
+
+.scenario-layout .detail-aside {
+  grid-area: aside;
+}
+
+.detail-action {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
 .fact-list {
   display: flex;
   flex-direction: column;
@@ -1506,6 +1534,13 @@
 @media (max-width: 1180px) {
   .detail-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scenario-layout {
+    grid-template-areas:
+      "action"
+      "main"
+      "aside";
   }
 
   .detail-aside {
@@ -2877,6 +2912,31 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   overflow-wrap: anywhere;
+}
+
+.demo-account-credential {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+  color: var(--ink-muted);
+  font-size: var(--text-kicker);
+}
+
+.demo-account-credential-label {
+  font-weight: var(--weight-semibold);
+}
+
+.demo-account-credential code {
+  font-size: var(--text-kicker);
+  overflow-wrap: anywhere;
+}
+
+.demo-account-note {
+  color: var(--warn-ink);
+  font-size: var(--text-kicker);
+  line-height: 1.45;
 }
 
 .demo-account-meta {

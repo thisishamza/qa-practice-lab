@@ -626,6 +626,10 @@
   margin-top: 0.75rem;
 }
 
+.progress-counts-legend {
+  margin-top: 0.35rem;
+}
+
 .do-this-next-zero {
   margin: 0;
 }

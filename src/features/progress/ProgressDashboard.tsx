@@ -30,6 +30,10 @@ import { StatTile } from '../../components/ui/StatTile'
 import { Tag } from '../../components/ui/Tag'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 
+function countLabel(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`
+}
+
 function persistenceBanner(persistence: ProgressResponse['persistence']) {
   if (persistence === 'customer') {
     return (
@@ -86,8 +90,18 @@ export function ProgressDashboard({ state }: { state: ProgressDashboardState }) 
   // Discovery only exists on wired bug-hunt targets (ids `hunt-*`); scored
   // lab exercises carry no defects, so they would inflate the ceiling.
   const wiredHuntCount = data.hunts.filter((entry) => entry.huntId.startsWith('hunt-')).length
+  const labExerciseCount = exerciseCount - wiredHuntCount
   const huntScenarioIds = new Map(data.hunts.map((hunt) => [hunt.huntId, hunt.scenarioId]))
-  const reportedCount = data.hunts.filter((entry) => entry.lastSubmittedAt !== null).length
+  // Reports come only from bug hunts; lab exercises record scored answers.
+  // Keeping the two counts separate stops the overview from calling every
+  // submitted lab exercise a "report".
+  const huntReportCount = data.hunts.filter(
+    (entry) => entry.huntId.startsWith('hunt-') && entry.lastSubmittedAt !== null,
+  ).length
+  const labAnswerCount = data.hunts.filter(
+    (entry) => !entry.huntId.startsWith('hunt-') && entry.lastSubmittedAt !== null,
+  ).length
+  const nothingSubmitted = huntReportCount === 0 && labAnswerCount === 0
   const groups = splitProgressEntries(data.hunts)
 
   return (
@@ -134,7 +148,7 @@ export function ProgressDashboard({ state }: { state: ProgressDashboardState }) 
           <StatTile
             label="Defects discovered"
             value={`${totals.discovered} of ${wiredHuntCount}`}
-            hint="finding-check evidence only"
+            hint="one per bug hunt, not per defect id"
           />
           <StatTile label="Hints used" value={totals.hintsUsed} hint="never lowers a score" />
           <StatTile
@@ -149,11 +163,32 @@ export function ProgressDashboard({ state }: { state: ProgressDashboardState }) 
           />
         </div>
         <p className="panel-note progress-overview-note">
-          You have submitted at least one report on{' '}
-          <strong>
-            {reportedCount} of {exerciseCount}
-          </strong>{' '}
-          attemptable exercises — each section below keeps its own count.
+          {nothingSubmitted ? (
+            <>
+              No reports submitted yet — 0 of {wiredHuntCount} bug hunts reported and 0 of{' '}
+              {labExerciseCount} lab exercises answered.
+            </>
+          ) : (
+            <>
+              Bug hunts with a report:{' '}
+              <strong>
+                {huntReportCount} of {wiredHuntCount}
+              </strong>{' '}
+              · Lab exercises answered:{' '}
+              <strong>
+                {labAnswerCount} of {labExerciseCount}
+              </strong>
+              .
+            </>
+          )}{' '}
+          Each section below keeps its own count.
+        </p>
+        <p className="panel-note progress-counts-legend">
+          How the counts fit together: {countLabel(wiredHuntCount, 'bug hunt', 'bug hunts')} +{' '}
+          {countLabel(labExerciseCount, 'scored lab exercise', 'scored lab exercises')} ={' '}
+          {countLabel(exerciseCount, 'attemptable exercise', 'attemptable exercises')}. Only bug
+          hunts produce reports and defect discoveries; lab exercises record scored answers.
+          Discovery counts each bug hunt once, not each distinct defect id.
         </p>
         <div className="progress-discovery">
           <ProgressBar
