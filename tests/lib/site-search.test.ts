@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchSite, SEARCH_SUGGESTIONS } from '../../src/lib/siteSearch'
+import { searchSite, SEARCH_SUGGESTIONS, SEARCH_PHRASE_ALIASES } from '../../src/lib/siteSearch'
 
 describe('searchSite', () => {
   it('returns no groups for an empty or whitespace-only query', () => {
@@ -99,5 +99,21 @@ describe('searchSite', () => {
     const groups = searchSite('api')
     const ids = groups.flatMap((group) => group.results.map((result) => result.id))
     expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('resolves full-phrase beginner queries through concept aliases', () => {
+    expect(SEARCH_PHRASE_ALIASES['what is testing']).toContain('qa')
+
+    const whatIsTesting = searchSite('what is testing').find((group) => group.type === 'guide')
+    expect(whatIsTesting?.results.map((result) => result.id)).toContain('guide-qa-foundations')
+
+    const playwright = searchSite('playwright').find((group) => group.type === 'guide')
+    expect(playwright?.results.map((result) => result.id)).toContain('guide-ui-automation-first-test')
+
+    const curl = searchSite('curl').find((group) => group.type === 'guide')
+    expect(curl?.results.map((result) => result.id)).toContain('guide-api-request-response')
+
+    const postman = searchSite('postman').find((group) => group.type === 'guide')
+    expect(postman?.results.map((result) => result.id)).toContain('guide-api-request-response')
   })
 })

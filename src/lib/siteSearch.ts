@@ -63,19 +63,42 @@ export const SEARCH_SUGGESTIONS: readonly string[] = [
   'api testing',
 ]
 
+/**
+ * Full-phrase help-seeking queries beginners type that are not literal titles or
+ * summaries resolve through concept aliases — e.g. "what is testing" → QA foundations.
+ */
+export const SEARCH_PHRASE_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  'what is testing': ['what is qa', 'qa'],
+  'what is qa': ['qa', 'testing'],
+  'how to test': ['testing', 'qa', 'manual testing'],
+  'what is a bug': ['bug', 'defect', 'hunt'],
+  'what is a defect': ['bug', 'defect', 'hunt'],
+  'playwright': ['automation', 'ui automation', 'first test'],
+  'ui automation': ['automation', 'playwright', 'ui test'],
+  'automation': ['playwright', 'ui automation', 'ui test'],
+  'curl': ['api', 'http', 'request', 'rest'],
+  'postman': ['api', 'http', 'request', 'rest'],
+  'http': ['api', 'request', 'rest'],
+}
+
 /** Per-type caps keep the panel scannable; the catalogue remains the exhaustive index. */
 const MAX_PER_TYPE = 4
 
-export function searchSite(query: string): SearchResultGroup[] {
-  const needle = query.trim().toLowerCase()
-  if (needle.length === 0) {
-    return []
-  }
+const SEARCH_RESULT_TYPES: readonly SearchResultType[] = [
+  'exercise',
+  'guide',
+  'lab',
+  'store',
+  'glossary',
+  'track',
+]
 
-  interface Scored {
-    result: SearchResult
-    score: number
-  }
+interface Scored {
+  result: SearchResult
+  score: number
+}
+
+function runQuery(needle: string): Record<SearchResultType, Scored[]> {
   const grouped: Record<SearchResultType, Scored[]> = {
     exercise: [],
     guide: [],
@@ -207,9 +230,38 @@ export function searchSite(query: string): SearchResultGroup[] {
     )
   }
 
+  return grouped
+}
+
+export function searchSite(query: string): SearchResultGroup[] {
+  const needle = query.trim().toLowerCase()
+  if (needle.length === 0) {
+    return []
+  }
+
+  const queries = new Set<string>([needle])
+  for (const alias of SEARCH_PHRASE_ALIASES[needle] ?? []) {
+    queries.add(alias)
+  }
+
+  const combined = new Map<string, Scored>()
+  for (const candidate of queries) {
+    const grouped = runQuery(candidate)
+    for (const type of SEARCH_RESULT_TYPES) {
+      for (const entry of grouped[type]) {
+        const key = `${type}:${entry.result.id}`
+        const previous = combined.get(key)
+        if (!previous || entry.score > previous.score) {
+          combined.set(key, entry)
+        }
+      }
+    }
+  }
+
   const groups: SearchResultGroup[] = []
-  for (const type of ['exercise', 'guide', 'lab', 'store', 'glossary', 'track'] as const) {
-    const matches = grouped[type]
+  for (const type of SEARCH_RESULT_TYPES) {
+    const matches = Array.from(combined.values())
+      .filter((entry) => entry.result.type === type)
       .sort((a, b) => b.score - a.score)
       .slice(0, MAX_PER_TYPE)
       .map((entry) => entry.result)
