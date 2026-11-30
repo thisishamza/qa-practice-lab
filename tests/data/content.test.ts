@@ -180,6 +180,11 @@ describe('scenarios', () => {
     }
   })
 
+  it('uses the real product name and leaks no stale brand references', () => {
+    const corpus = JSON.stringify({ scenarios, tracks: learningTracks, guides })
+    expect(corpus).not.toContain('Aster Market')
+  })
+
   it('wires the implemented Phase 3 hunt scenarios end to end', () => {
     const wired = scenarios.filter((scenario) => scenario.huntId)
     expect(wired.length).toBe(HUNTS.length)

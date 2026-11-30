@@ -15,7 +15,7 @@ export const guides: Guide[] = [
       'A practical method for turning requirements and risk into a small, high-value set of manual checks.',
     introduction: [
       'Manual testing is not “clicking around until something looks wrong”. It is a deliberate search for information about risk. The most useful manual testers decide what to learn before they start, then keep notes good enough for someone else to reproduce.',
-      'This guide uses the Aster Market cart as a worked example. The same approach applies to any feature: understand the states, choose the risky boundaries, and make every observation reproducible.',
+      'This guide uses the Meridian Outfitters cart as a worked example. The same approach applies to any feature: understand the states, choose the risky boundaries, and make every observation reproducible.',
     ],
     concepts: [
       {

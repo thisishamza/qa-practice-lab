@@ -11,7 +11,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'Manual',
     tagline: 'Think like a user before you automate.',
     description:
-      'Explore Aster Market by hand, design risk-based test charters, and record reproducible evidence. Manual testing anchors every other discipline in this lab because it forces you to articulate what “correct” means.',
+      'Explore Meridian Outfitters by hand, design risk-based test charters, and record reproducible evidence. Manual testing anchors every other discipline in this lab because it forces you to articulate what “correct” means.',
     difficulty: 'beginner',
     icon: 'manual',
     categoryIds: ['functional', 'exploratory'],
@@ -39,7 +39,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'API',
     tagline: 'Read the contract, then challenge it.',
     description:
-      'Work directly with Aster Market JSON endpoints. You will inspect request and response shapes, verify status codes and headers, and test behaviour that the UI hides.',
+      'Work directly with Meridian Outfitters JSON endpoints. You will inspect request and response shapes, verify status codes and headers, and test behaviour that the UI hides.',
     difficulty: 'intermediate',
     icon: 'api',
     categoryIds: ['functional', 'integration'],
@@ -179,7 +179,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'Performance',
     tagline: 'Measure first, optimise second.',
     description:
-      'Establish baselines for Aster Market endpoints and journeys, then investigate regressions with evidence. Exercises stay inside first-party allowlisted targets and avoid real load against shared infrastructure.',
+      'Establish baselines for Meridian Outfitters endpoints and journeys, then investigate regressions with evidence. Exercises stay inside first-party allowlisted targets and avoid real load against shared infrastructure.',
     difficulty: 'advanced',
     icon: 'performance',
     categoryIds: ['nonfunctional'],
@@ -235,7 +235,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'Microservices',
     tagline: 'Follow the request across service boundaries.',
     description:
-      'Trace Aster Market flows across catalogue, cart, payments, and notifications. Exercises cover service isolation, partial failure, and the difference between a passing service and a working journey.',
+      'Trace Meridian Outfitters flows across catalogue, cart, payments, and notifications. Exercises cover service isolation, partial failure, and the difference between a passing service and a working journey.',
     difficulty: 'advanced',
     icon: 'microservices',
     categoryIds: ['integration', 'nonfunctional'],
@@ -263,7 +263,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'Async',
     tagline: 'Test what happens after the response.',
     description:
-      'Validate events, queues, and background jobs in Aster Market. Exercises focus on eventual consistency, duplicate delivery, ordering, and the observability needed to prove an event actually arrived.',
+      'Validate events, queues, and background jobs in Meridian Outfitters. Exercises focus on eventual consistency, duplicate delivery, ordering, and the observability needed to prove an event actually arrived.',
     difficulty: 'advanced',
     icon: 'async',
     categoryIds: ['integration', 'nonfunctional'],
@@ -291,7 +291,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'Auth',
     tagline: 'Prove who you are, then prove what you may do.',
     description:
-      'Test Aster Market sign-in, sessions, and role boundaries. Exercises separate authentication failures from authorisation failures and cover expiry, renewal, and logout across synthetic accounts.',
+      'Test Meridian Outfitters sign-in, sessions, and role boundaries. Exercises separate authentication failures from authorisation failures and cover expiry, renewal, and logout across synthetic accounts.',
     difficulty: 'intermediate',
     icon: 'auth',
     categoryIds: ['security-access', 'functional'],
@@ -319,7 +319,7 @@ export const learningTracks: LearningTrack[] = [
     shortName: 'Accessibility',
     tagline: 'If it only works with a mouse, it does not work.',
     description:
-      'Evaluate Aster Market against practical accessibility expectations. Exercises cover keyboard operation, focus order, screen-reader naming, contrast, and accessible error recovery.',
+      'Evaluate Meridian Outfitters against practical accessibility expectations. Exercises cover keyboard operation, focus order, screen-reader naming, contrast, and accessible error recovery.',
     difficulty: 'beginner',
     icon: 'accessibility',
     categoryIds: ['accessibility', 'functional'],
