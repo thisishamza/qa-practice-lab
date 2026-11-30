@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchSite } from '../../src/lib/siteSearch'
+import { searchSite, SEARCH_SUGGESTIONS } from '../../src/lib/siteSearch'
 
 describe('searchSite', () => {
   it('returns no groups for an empty or whitespace-only query', () => {
@@ -79,6 +79,15 @@ describe('searchSite', () => {
     for (const group of groups) {
       expect(group.results.length).toBeLessThanOrEqual(4)
       expect(['Exercises', 'Guides', 'Labs', 'Practice app', 'Glossary', 'Tracks']).toContain(group.label)
+    }
+  })
+
+  it('offers beginner-friendly suggestions that resolve', () => {
+    expect(SEARCH_SUGGESTIONS.length).toBeGreaterThan(0)
+
+    for (const suggestion of SEARCH_SUGGESTIONS) {
+      const groups = searchSite(suggestion)
+      expect(groups.length).toBeGreaterThan(0)
     }
   })
 

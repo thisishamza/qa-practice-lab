@@ -55,6 +55,14 @@ const GROUP_LABELS: Record<SearchResultType, string> = {
   track: 'Tracks',
 }
 
+/** Beginner-friendly terms offered in the empty-search state. */
+export const SEARCH_SUGGESTIONS: readonly string[] = [
+  'beginner',
+  'bug hunt',
+  'clean mode',
+  'api testing',
+]
+
 /** Per-type caps keep the panel scannable; the catalogue remains the exhaustive index. */
 const MAX_PER_TYPE = 4
 

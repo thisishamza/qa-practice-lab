@@ -5,7 +5,7 @@ import { Icon } from '../ui/Icon'
 import { IconButton } from '../ui/IconButton'
 import { useCart } from '../../features/cart/useCart'
 import { useAuth } from '../../features/auth/useAuth'
-import { searchSite } from '../../lib/siteSearch'
+import { searchSite, SEARCH_SUGGESTIONS } from '../../lib/siteSearch'
 import { isCommerceRoute } from '../../lib/commerceRoutes'
 
 interface TopBarProps {
@@ -296,12 +296,33 @@ export function TopBar({
               aria-label="Search results"
             >
               {flatResults.length === 0 ? (
-                <p className="search-results-empty">
-                  No matches for “{trimmedQuery}”.{' '}
-                  <Link to={`/scenarios?q=${encodeURIComponent(trimmedQuery)}`} onClick={closePanel}>
-                    Search the scenario catalogue
-                  </Link>
-                </p>
+                <>
+                  <p className="search-results-empty">
+                    No matches for “{trimmedQuery}”.{' '}
+                    <Link to={`/scenarios?q=${encodeURIComponent(trimmedQuery)}`} onClick={closePanel}>
+                      Search the scenario catalogue
+                    </Link>
+                  </p>
+                  <div className="search-results-suggestions">
+                    <p className="search-results-suggestions-label">Try:</p>
+                    <div className="search-results-suggestions-list">
+                      {SEARCH_SUGGESTIONS.map((suggestion) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          className="search-suggestion-chip"
+                          onClick={() => {
+                            setQuery(suggestion)
+                            setPanelOpen(true)
+                            setActiveId(null)
+                          }}
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
               ) : (
                 <>
                   {groups.map((group) => (
