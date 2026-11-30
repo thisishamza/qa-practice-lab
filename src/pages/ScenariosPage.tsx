@@ -68,6 +68,9 @@ export function ScenariosPage() {
     { to: '/security', icon: 'security', title: 'Security Testing', exercises: SECURITY_EXERCISES.length, hunts: huntCount('hunt-sec-') },
     { to: '/microservices', icon: 'microservices', title: 'Microservices & events', exercises: EVENT_EXERCISES.length, hunts: huntCount('hunt-event-') },
   ]
+  const labExerciseCount = labs.reduce((sum, lab) => sum + lab.exercises, 0)
+  const attemptableScenarioCount = wiredHunts + labExerciseCount
+  const notRunnableScenarioCount = availability.planned + availability['in-design']
 
   return (
     <div className="stack">
@@ -106,6 +109,12 @@ export function ScenariosPage() {
       <p className="catalogue-availability">
         {availability.ready} ready · {availability.planned} planned · {availability['in-design']}{' '}
         in design — {wiredHunts} live bug-hunt exercises in the practice shop
+      </p>
+      <p className="panel-note catalogue-counts-legend">
+        How the catalogue counts fit together: {wiredHunts} bug hunts + {labExerciseCount} scored
+        lab exercises = {attemptableScenarioCount} attemptable — {scenarios.length} catalogue
+        entries include {notRunnableScenarioCount} not yet runnable. Bug hunts find defects; lab
+        drills score answers.
       </p>
 
       <Callout tone="info" title="How to read this catalogue" icon="search">
