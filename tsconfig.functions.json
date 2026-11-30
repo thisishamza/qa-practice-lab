@@ -46,6 +46,7 @@
     "tests/pages/contract-pages.test.tsx",
     "tests/pages/topbar-cart-visibility.test.tsx",
     "tests/pages/login-signin.test.tsx",
-    "tests/pages/glossary-page.test.tsx"
+    "tests/pages/glossary-page.test.tsx",
+    "tests/pages/scenario-first-hunt-tour.test.tsx"
   ]
 }

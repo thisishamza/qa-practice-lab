@@ -14,6 +14,7 @@ import { Callout } from '../components/ui/Callout'
 import { EmptyState } from '../components/ui/States'
 import { Icon } from '../components/ui/Icon'
 import { HuntLaunchPanel } from '../features/practice/HuntLaunchPanel'
+import { FirstHuntTour } from '../features/practice/FirstHuntTour'
 
 export function ScenarioDetailPage() {
   const { scenarioId } = useParams()
@@ -122,6 +123,8 @@ export function ScenarioDetailPage() {
             <SectionHeader id="scenario-overview" title="Scenario overview" />
             <p className="body-copy">{scenario.description}</p>
           </section>
+
+          {scenario.huntId ? <FirstHuntTour /> : null}
 
           <section className="content-section" aria-labelledby="scenario-objectives">
             <SectionHeader
