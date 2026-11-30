@@ -26,7 +26,7 @@ export const learningTracks: LearningTrack[] = [
       summary:
         'Start with the cart journey. It touches pricing, persistence, and validation, so it exposes several kinds of risk in one flow.',
       steps: [
-        'Read the cart and checkout requirements, then list the states a cart can be in.',
+        'Open the practice shop and walk the cart journey by hand — add items, adjust quantities, apply the discount — then list the states a cart can be in.',
         'Write five test charters that cover quantities, discounts, and empty carts.',
         'Execute one charter and record each observation with steps, expected result, and actual result.',
       ],
