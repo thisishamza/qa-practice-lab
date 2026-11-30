@@ -66,6 +66,32 @@ export const navGroups: readonly NavGroup[] = [
     ],
   },
   {
+    id: 'my-work',
+    label: 'My work',
+    note: 'Your learning record',
+    items: [
+      {
+        label: 'Bug hunts',
+        to: '/practice',
+        icon: 'practice',
+        description: 'Start a hunt and track your attempts',
+      },
+      {
+        label: 'Progress',
+        to: '/progress',
+        icon: 'progress',
+        description: 'Your attempts, scores and discoveries',
+      },
+      {
+        label: 'Account',
+        to: '/account',
+        icon: 'user',
+        end: true,
+        description: 'Demo sign-in and your learning profile',
+      },
+    ],
+  },
+  {
     id: 'labs',
     label: 'Labs',
     note: 'The technical QA workbenches',
@@ -144,32 +170,6 @@ export const navGroups: readonly NavGroup[] = [
         icon: 'user',
         alsoMatch: ['/orders'],
         description: 'The fictional shopper’s order history',
-      },
-    ],
-  },
-  {
-    id: 'my-work',
-    label: 'My work',
-    note: 'Your learning record',
-    items: [
-      {
-        label: 'Bug hunts',
-        to: '/practice',
-        icon: 'practice',
-        description: 'Start a hunt and track your attempts',
-      },
-      {
-        label: 'Progress',
-        to: '/progress',
-        icon: 'progress',
-        description: 'Your attempts, scores and discoveries',
-      },
-      {
-        label: 'Account',
-        to: '/account',
-        icon: 'user',
-        end: true,
-        description: 'Demo sign-in and your learning profile',
       },
     ],
   },
