@@ -49,6 +49,17 @@ describe('searchSite', () => {
     expect(perf).toBeDefined()
   })
 
+  it('matches learning tracks by name and routes to the track page', () => {
+    const groups = searchSite('api testing')
+    const tracks = groups.find((group) => group.type === 'track')
+
+    expect(tracks).toBeDefined()
+    expect(tracks?.results.map((result) => result.id)).toContain('api-testing')
+    expect(tracks?.results.find((result) => result.id === 'api-testing')?.to).toBe(
+      '/tracks/api-testing',
+    )
+  })
+
   it('matches glossary terms for QA vocabulary queries', () => {
     const cleanMode = searchSite('clean mode').find((group) => group.type === 'glossary')
     expect(cleanMode?.results.map((result) => result.id)).toContain('glossary-clean-mode')
@@ -67,7 +78,7 @@ describe('searchSite', () => {
 
     for (const group of groups) {
       expect(group.results.length).toBeLessThanOrEqual(4)
-      expect(['Exercises', 'Guides', 'Labs', 'Practice app', 'Glossary']).toContain(group.label)
+      expect(['Exercises', 'Guides', 'Labs', 'Practice app', 'Glossary', 'Tracks']).toContain(group.label)
     }
   })
 

@@ -1,14 +1,16 @@
 // Site-wide search for the top bar (R2). Client-side only — no backend, no
-// persistence, no network. Indexes the three content types the redesign
-// surfaces: scenarios (the catalogue), guides and labs. Scenario and guide
-// data is already bundled with the pages that consume it, so searching it
-// adds no new data loading; the labs are a small static destination list.
+// persistence, no network. Indexes the content types the redesign surfaces:
+// scenarios (the catalogue), guides, glossary terms, labs and tracks. Scenario,
+// guide, glossary and track data is already bundled with the pages that consume
+// it, so searching it adds no new data loading; the labs are a small static
+// destination list.
 
 import { scenarios } from '../data/scenarios'
 import { guides } from '../data/guides'
+import { learningTracks } from '../data/tracks'
 import { GLOSSARY_TERMS } from '../data/glossary'
 
-export type SearchResultType = 'exercise' | 'guide' | 'lab' | 'store' | 'glossary'
+export type SearchResultType = 'exercise' | 'guide' | 'lab' | 'store' | 'glossary' | 'track'
 
 export interface SearchResult {
   id: string
@@ -50,6 +52,7 @@ const GROUP_LABELS: Record<SearchResultType, string> = {
   lab: 'Labs',
   store: 'Practice app',
   glossary: 'Glossary',
+  track: 'Tracks',
 }
 
 /** Per-type caps keep the panel scannable; the catalogue remains the exhaustive index. */
@@ -71,6 +74,7 @@ export function searchSite(query: string): SearchResultGroup[] {
     lab: [],
     store: [],
     glossary: [],
+    track: [],
   }
 
   const tokens = needle.split(/\s+/).filter(Boolean)
@@ -150,6 +154,21 @@ export function searchSite(query: string): SearchResultGroup[] {
     )
   }
 
+  for (const track of learningTracks) {
+    consider(
+      'track',
+      {
+        id: track.id,
+        type: 'track',
+        title: track.name,
+        context: track.tagline,
+        to: `/tracks/${track.id}`,
+      },
+      track.name,
+      [track.tagline, ...track.objectives].join(' '),
+    )
+  }
+
   for (const lab of LAB_DESTINATIONS) {
     consider(
       'lab',
@@ -181,7 +200,7 @@ export function searchSite(query: string): SearchResultGroup[] {
   }
 
   const groups: SearchResultGroup[] = []
-  for (const type of ['exercise', 'guide', 'lab', 'store', 'glossary'] as const) {
+  for (const type of ['exercise', 'guide', 'lab', 'store', 'glossary', 'track'] as const) {
     const matches = grouped[type]
       .sort((a, b) => b.score - a.score)
       .slice(0, MAX_PER_TYPE)
