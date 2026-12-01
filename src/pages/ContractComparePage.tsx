@@ -168,7 +168,7 @@ export function ContractComparePage() {
                   id="compare-inline"
                   className="contract-textarea"
                   spellCheck={false}
-                  placeholder="Paste the candidate document — full or partial schema."
+                  placeholder="Paste a schema document"
                   value={inlineSchemaText}
                   onChange={(event) => setInlineSchemaText(event.target.value)}
                 />

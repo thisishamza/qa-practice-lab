@@ -7,6 +7,7 @@ export function MicroservicesHubPage() {
   return (
     <LabHub
       trackLabel="Microservices & events"
+      mark="microservices"
       title="Microservices & Event-Driven Testing"
       description="Practise the failure modes of distributed systems in a deterministic, session-scoped simulation — publish events, process them, watch retries, duplicate delivery, dead letters, replay and eventual consistency, then hunt the seeded defects."
       primaryAction={{ to: '/microservices/simulator', label: 'Open the event simulator' }}
@@ -16,17 +17,17 @@ export function MicroservicesHubPage() {
       capabilities={[
         {
           to: '/microservices/simulator',
-          title: 'A · Event simulator',
+          title: 'Event simulator',
           copy: 'Publish synthesized events into a three-service order pipeline (inventory → payment → notification/webhook). Process them, retry them, redeliver them, replay the dead letters, and read the correlated trace.',
         },
         {
           to: '/microservices/exercises/evt-bgn-guarantee-01',
-          title: 'B · Scored exercises',
+          title: 'Scored exercises',
           copy: 'Twelve exercises across beginner, intermediate and advanced — delivery guarantees, idempotency, ordering, backoff, DLQ triage, outbox, poison messages and consistency audits, scored server-side.',
         },
         {
           to: '/scenarios',
-          title: 'C · Three event bug hunts',
+          title: 'Three event bug hunts',
           copy: 'A non-idempotent payment consumer, a zero backoff collapse, and an unprepared-payment guard that skips out — each reproducible in the simulator, each isolated to your session.',
         },
       ]}

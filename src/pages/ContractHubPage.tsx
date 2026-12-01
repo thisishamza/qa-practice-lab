@@ -8,6 +8,7 @@ import { Icon } from '../components/ui/Icon'
 import { CONTRACT_EXERCISES, type ContractHubFacet } from '../data/contractExercises'
 import { scenarios } from '../data/scenarios'
 import { fetchProgress } from '../features/practice/api'
+import { LabMark } from '../features/labs/LabMark'
 import { difficultyLabels } from '../lib/labels'
 import type { ProgressResponse } from '../shared/learning'
 
@@ -50,17 +51,17 @@ const FACTS: readonly { key: string; value: string }[] = [
   { key: 'Operations', value: '53' },
 ]
 
-function bandRing(completed: number, total: number) {
+function bandProgressBar(completed: number, total: number) {
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100)
   return (
-    <span
-      className="band-ring"
-      role="img"
-      aria-label={`${completed} of ${total} passed`}
-      style={{ ['--band-pct' as string]: `${pct}%` }}
-    >
-      <span className="band-ring-value">{pct}%</span>
-    </span>
+    <div className="band-progress" role="img" aria-label={`${completed} of ${total} passed`}>
+      <span className="band-progress-track">
+        <span className="band-progress-fill" style={{ width: `${pct}%` }} />
+      </span>
+      <span className="band-progress-value">
+        {completed} of {total}
+      </span>
+    </div>
   )
 }
 
@@ -136,6 +137,7 @@ export function ContractHubPage() {
             </span>
           </div>
           <div className="workspace-body">
+            <LabMark kind="contract" />
             <p className="workspace-line">
               Six synthetic contracts: the live platform <code>/openapi.json</code> and the
               fictional <strong>Meridian Ledger</strong> payments sibling (v1 → v2 candidates,
@@ -184,7 +186,7 @@ export function ContractHubPage() {
         <h2 id="contract-capabilities-title" className="database-section-title">The three capabilities</h2>
         <div className="contract-grid">
           <Link className="contract-capability-card" to="/contract/validate">
-            <h3 className="contract-capability-title">A · API contract validation</h3>
+            <h3 className="contract-capability-title">API contract validation</h3>
             <p className="contract-capability-copy">
               Validate request or response payloads against a fixture — or the live
               /openapi.json — with assertion-level diagnostics (path, keyword, expected,
@@ -192,7 +194,7 @@ export function ContractHubPage() {
             </p>
           </Link>
           <Link className="contract-capability-card" to="/contract/compare">
-            <h3 className="contract-capability-title">B · Schema compatibility review</h3>
+            <h3 className="contract-capability-title">Schema compatibility review</h3>
             <p className="contract-capability-copy">
               Diff Meridian Ledger v1 against a v2 candidate (or paste your own). Every
               change classified breaking / backward-compatible / review — with consumer
@@ -200,7 +202,7 @@ export function ContractHubPage() {
             </p>
           </Link>
           <Link className="contract-capability-card" to="/contract/consumer">
-            <h3 className="contract-capability-title">C · Consumer-driven verification</h3>
+            <h3 className="contract-capability-title">Consumer-driven verification</h3>
             <p className="contract-capability-copy">
               Write the smallest expectation your consumer needs, watch the provider
               fixture pass — then swap to v2-latest and watch it fail. That is the
@@ -217,7 +219,6 @@ export function ContractHubPage() {
             const bandDone = bandProgress.get(band.difficulty)?.done ?? 0
             return (
               <div key={band.difficulty} className="database-band">
-                {progressState === 'ready' ? bandRing(bandDone, bandTotal) : <span className="band-ring band-ring-muted" aria-hidden="true" />}
                 <div className="database-band-copy">
                   <h3 className="database-band-title">{band.label}</h3>
                   <p className="database-band-blurb">{band.blurb}</p>
@@ -225,6 +226,7 @@ export function ContractHubPage() {
                     <p className="database-band-note">Progress unavailable — your attempts still count.</p>
                   ) : null}
                 </div>
+                {progressState === 'ready' ? bandProgressBar(bandDone, bandTotal) : null}
               </div>
             )
           })}

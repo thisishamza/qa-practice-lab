@@ -40,7 +40,7 @@ h3,
 h4 {
   color: var(--ink-strong);
   font-weight: var(--weight-semibold);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.2;
   text-wrap: balance;
 }

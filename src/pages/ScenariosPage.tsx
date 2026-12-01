@@ -88,7 +88,7 @@ export function ScenariosPage() {
           title="Scored lab exercises"
           description="Hands-on labs — deterministic, synthetic targets with server-scored answers. Each card opens the lab."
         />
-        <div className="contract-grid">
+        <div className="contract-grid contract-grid-compact">
           {labs.map((lab) => (
             <Link key={lab.to} className="contract-capability-card" to={lab.to}>
               <h3 className="contract-capability-title">

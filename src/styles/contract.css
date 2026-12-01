@@ -11,6 +11,12 @@
   display: grid;
   gap: 0.75rem;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  align-items: stretch;
+}
+
+/* Compact lab switcher: five short cards read as one row on desktop. */
+.contract-grid-compact {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
 }
 
 .contract-capability-card {
@@ -32,7 +38,7 @@
 
 .contract-capability-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.4rem;
   margin: 0;
   color: var(--ink);
@@ -40,8 +46,13 @@
   font-weight: var(--weight-medium);
 }
 
+.contract-capability-title svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+}
+
 .contract-capability-copy {
-  margin: 0;
+  margin: auto 0 0;
   color: var(--ink-muted);
   font-size: var(--text-small);
 }
@@ -175,7 +186,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .assertion-item-body dd {
@@ -253,8 +263,6 @@
   color: var(--ink-subtle);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .finding-item {
@@ -315,7 +323,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* ------------------------------------------------ workspaces */
@@ -365,7 +372,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .contract-select {

@@ -18,7 +18,7 @@ export function TracksPage() {
 
   return (
     <div className="stack">
-      <Breadcrumbs items={[{ label: 'Dashboard', to: '/' }, { label: 'Learning paths' }]} />
+      <Breadcrumbs items={[{ label: 'Dashboard', to: '/' }, { label: 'Learning tracks' }]} />
 
       <PageHeader
         eyebrow="Curriculum"

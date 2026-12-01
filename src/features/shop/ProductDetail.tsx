@@ -8,6 +8,7 @@ import { FactList } from '../../components/ui/FactList'
 import { Callout } from '../../components/ui/Callout'
 import { Button } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
+import { ProductVisual } from './ProductVisual'
 
 /** Presentational product body — everything except fetch/URL plumbing. */
 export function ProductDetail({ product }: { product: Product }) {
@@ -48,6 +49,8 @@ export function ProductDetail({ product }: { product: Product }) {
   return (
     <div className="detail-layout product-detail">
       <div className="detail-main">
+        <ProductVisual categorySlug={product.categorySlug} />
+
         <section className="content-section" aria-labelledby="product-details">
           <SectionHeader id="product-details" title="Details" />
           <p className="body-copy">{product.description}</p>

@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../../components/ui/PageChrome'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { Tag } from '../../components/ui/Tag'
 import { Icon } from '../../components/ui/Icon'
+import { LabMark, type LabMarkKind } from './LabMark'
 import { scenarios } from '../../data/scenarios'
 import { fetchProgress } from '../practice/api'
 import { difficultyLabels } from '../../lib/labels'
@@ -30,6 +31,8 @@ export interface LabHubProps {
   trackLabel: string
   title: string
   description: string
+  /** Distinct instrument mark for this hub. */
+  mark: LabMarkKind
   facts: ReadonlyArray<{ key: string; value: string }>
   howSteps: readonly LabHubStep[]
   introPanel: ReactNode
@@ -46,17 +49,17 @@ export interface LabHubProps {
   primaryAction: LabHubAction
 }
 
-function bandRing(completed: number, total: number) {
+function bandProgressBar(completed: number, total: number) {
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100)
   return (
-    <span
-      className="band-ring"
-      role="img"
-      aria-label={`${completed} of ${total} passed`}
-      style={{ ['--band-pct' as string]: `${pct}%` }}
-    >
-      <span className="band-ring-value">{pct}%</span>
-    </span>
+    <div className="band-progress" role="img" aria-label={`${completed} of ${total} passed`}>
+      <span className="band-progress-track">
+        <span className="band-progress-fill" style={{ width: `${pct}%` }} />
+      </span>
+      <span className="band-progress-value">
+        {completed} of {total}
+      </span>
+    </div>
   )
 }
 
@@ -64,6 +67,7 @@ export function LabHub({
   trackLabel,
   title,
   description,
+  mark,
   facts,
   howSteps,
   introPanel,
@@ -147,6 +151,7 @@ export function LabHub({
             </span>
           </div>
           <div className="workspace-body">
+            <LabMark kind={mark} />
             {introPanel}
             <div className="workspace-facts">
               {facts.map((fact) => (
@@ -201,7 +206,6 @@ export function LabHub({
             const bandDone = bandProgress.get(band.difficulty)?.done ?? 0
             return (
               <div key={band.difficulty} className="database-band">
-                {progressState === 'ready' ? bandRing(bandDone, bandTotal) : <span className="band-ring band-ring-muted" aria-hidden="true" />}
                 <div className="database-band-copy">
                   <h3 className="database-band-title">{band.label}</h3>
                   <p className="database-band-blurb">{band.blurb}</p>
@@ -209,6 +213,7 @@ export function LabHub({
                     <p className="database-band-note">Progress unavailable — your attempts still count.</p>
                   ) : null}
                 </div>
+                {progressState === 'ready' ? bandProgressBar(bandDone, bandTotal) : null}
               </div>
             )
           })}

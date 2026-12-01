@@ -7,6 +7,7 @@ export function SecurityHubPage() {
   return (
     <LabHub
       trackLabel="Security testing"
+      mark="security"
       title="Security Testing"
       description="Probe a synthetic target built like the real one and learn to think like the attacker — safely. Authentication, authorization, sessions, input handling, headers, exposure and API risks, with inert demos, scored exercises and three seeded security hunts."
       primaryAction={{ to: '/security/demos', label: 'Open the safe demos' }}
@@ -16,17 +17,17 @@ export function SecurityHubPage() {
       capabilities={[
         {
           to: '/security/demos',
-          title: 'A · Inert demonstrations',
+          title: 'Inert demonstrations',
           copy: 'SQL-injection parameterization preview, a sandboxed (scripts disabled) XSS rendering pane, and a CSRF walkthrough — concepts demonstrated without executing anything.',
         },
         {
           to: '/security/exercises/sec-bgn-authn-01',
-          title: 'B · Scored exercises',
+          title: 'Scored exercises',
           copy: 'Twelve exercises across beginner, intermediate and advanced — BOLA, sessions, token lifecycle, privilege escalation, headers, exposure, rate limiting and OWASP API triage, scored server-side.',
         },
         {
           to: '/scenarios',
-          title: 'C · Three security hunts',
+          title: 'Three security hunts',
           copy: 'An overshared profile response, an unenforced login failure budget, and internal diagnostics leaking into a 422 — reproducible in your session, gone on reset.',
         },
       ]}

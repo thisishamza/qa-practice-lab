@@ -16,7 +16,8 @@
 
 .workspace-head {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 0.9rem;
@@ -24,13 +25,16 @@
   background: var(--surface-sunken);
 }
 
+.workspace-title,
+.workspace-status {
+  min-width: 0;
+}
+
 .workspace-title {
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .workspace-status {
@@ -41,8 +45,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -93,7 +95,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .workspace-value {

@@ -25,6 +25,15 @@ interface StoredRun {
 
 type HistoryState = 'idle' | 'ready'
 
+/** Readable labels for the raw status-class keys from the metrics summary. */
+const STATUS_CLASS_LABELS: Record<string, string> = {
+  '2xx': '2xx',
+  '3xx': '3xx',
+  '4xx': '4xx',
+  '5xx': '5xx',
+  timeoutOrNetwork: 'Timeout / net',
+}
+
 function formatMs(value: number | null): string {
   return value === null ? 'n/a' : `${value} ms`
 }
@@ -33,7 +42,7 @@ function Bar({ fraction, label }: { fraction: number; label: string }) {
   const pct = Math.round(Math.max(0, Math.min(1, fraction)) * 100)
   return (
     <div className="sim-bar" role="img" aria-label={`${label}: ${pct}%`}>
-      <div className="sim-bar-fill" style={{ width: `${pct}%` }} />
+      <div className="sim-bar-fill" style={{ ['--sim-progress' as string]: pct }} />
     </div>
   )
 }
@@ -236,7 +245,7 @@ export function LoadRunner() {
             <div className="sim-status" aria-label="Status-class distribution">
               {Object.entries(metrics.statusClasses).map(([klass, count]) => (
                 <div key={klass} className="sim-status-row">
-                  <span className="sim-status-class">{klass}</span>
+                  <span className="sim-status-class">{STATUS_CLASS_LABELS[klass] ?? klass}</span>
                   <Bar fraction={count / maxStatus} label={`${klass} responses`} />
                   <span className="sim-status-count">{count}</span>
                 </div>

@@ -39,7 +39,7 @@ export const navGroups: readonly NavGroup[] = [
         end: true,
       },
       {
-        label: 'Learning paths',
+        label: 'Learning tracks',
         to: '/tracks',
         icon: 'tracks',
         description: 'Twelve testing disciplines',

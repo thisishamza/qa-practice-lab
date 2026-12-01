@@ -31,7 +31,10 @@ export function ProgressBar({ value, max, label, tone = 'accent' }: ProgressBarP
         aria-valuenow={safeValue}
         aria-valuetext={`${safeValue} of ${max}, ${percent}%`}
       >
-        <span className="progress-fill" style={{ width: `${percent}%` }} />
+        <span
+          className="progress-fill"
+          style={{ ['--progress' as string]: percent }}
+        />
       </div>
     </div>
   )

@@ -15,7 +15,7 @@ const recoveryLinks = [
   {
     to: '/tracks',
     kicker: 'Curriculum',
-    title: 'Learning paths',
+    title: 'Learning tracks',
     detail: 'Browse the twelve disciplines',
     icon: 'tracks' as const,
   },

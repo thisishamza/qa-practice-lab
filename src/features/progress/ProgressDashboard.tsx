@@ -143,8 +143,8 @@ export function ProgressDashboard({ state }: { state: ProgressDashboardState }) 
           description="Every number derives from persisted attempts and reports — no estimates, no streaks."
         />
         <div className="stat-grid">
-          <StatTile label="Attempts" value={totals.attempts} hint="across all hunts" />
-          <StatTile label="Reports submitted" value={totals.reports} hint="one row per submission" />
+          <StatTile label="Attempts" value={totals.attempts} hint="across all hunts" emphasis />
+          <StatTile label="Reports submitted" value={totals.reports} hint="one row per submission" emphasis />
           <StatTile
             label="Defects discovered"
             value={`${totals.discovered} of ${wiredHuntCount}`}

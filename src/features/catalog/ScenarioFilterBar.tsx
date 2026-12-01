@@ -373,7 +373,7 @@ export function ScenarioFilterBar({
                 event.currentTarget.blur()
               }
             }}
-            placeholder="Title, objective, prerequisite, or keyword"
+            placeholder="Title, objective, or keyword"
             autoComplete="off"
           />
           {filters.query ? (

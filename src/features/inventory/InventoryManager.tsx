@@ -182,7 +182,7 @@ export function InventoryManager() {
             type="text"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter by name, slug or category…"
+            placeholder="Filter by name or category"
             autoComplete="off"
           />
         </label>

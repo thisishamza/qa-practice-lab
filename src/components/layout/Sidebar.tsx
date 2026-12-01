@@ -46,7 +46,6 @@ export function Sidebar({ collapsed, onToggleCollapsed }: SidebarProps) {
               ) : null}
               {group.label}
             </p>
-            <p className="side-nav-note">{group.note}</p>
             <ul>
               {renderItems(group.id === 'practice-app' && isStaff ? [...group.items, staffNavItem] : group.items)}
             </ul>

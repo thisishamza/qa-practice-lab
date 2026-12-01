@@ -19,7 +19,6 @@
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
   line-height: var(--leading-kicker);
-  text-transform: uppercase;
 }
 
 .body-copy {
@@ -183,9 +182,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.05em;
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -253,9 +250,9 @@
 }
 
 .level-bar {
-  width: 3px;
+  width: 5px;
   height: 0.75rem;
-  border-radius: 1px;
+  border-radius: 2px;
   background: var(--border);
 }
 
@@ -276,8 +273,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   font-family: var(--font-mono);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .meta-sep {
@@ -373,7 +368,7 @@
 .breadcrumbs [aria-current="page"] {
   max-width: 100%;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   overflow-wrap: anywhere;
 }
 
@@ -439,8 +434,6 @@
   color: var(--ink-muted);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .about-toc ul,
@@ -679,7 +672,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .stat-tile-value {
@@ -727,10 +719,13 @@
 
 .progress-fill {
   display: block;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: var(--action);
-  transition: width var(--dur-slow) var(--ease);
+  transform: scaleX(calc(var(--progress, 0) / 100));
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease);
 }
 
 .progress-success .progress-fill {
@@ -906,8 +901,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 
@@ -948,7 +941,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .search-input {
@@ -1102,8 +1094,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .fact-list dd {
@@ -1124,7 +1114,7 @@
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1.4;
 }
 
@@ -1458,7 +1448,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .guide-toc ol {
@@ -1636,8 +1625,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .filter-chips {
@@ -1827,8 +1814,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   cursor: pointer;
   list-style: none;
   transition: border-color var(--transition);
@@ -1913,7 +1898,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .guide-pager-title {
@@ -1993,8 +1977,6 @@
   color: var(--ink-subtle);
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2069,8 +2051,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .stock-dot {
@@ -2172,6 +2152,47 @@
   gap: 1rem;
   position: sticky;
   top: 4.5rem;
+}
+
+/* Product plate: drawn field-instrument visual on graph paper. ------------- */
+
+.product-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.25rem 1.25rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-sunken);
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.product-visual-art {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  color: var(--ink-muted);
+}
+
+.product-visual-caption {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+}
+
+.product-visual-index {
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Pagination -------------------------------------------------------------- */
@@ -2522,7 +2543,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* Checkout & order confirmation --------------------------------------------- */
@@ -2578,7 +2598,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .checkout-field input {
@@ -2845,7 +2864,6 @@
   font-size: var(--text-kicker);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .confirm-delivery dd {
@@ -3656,8 +3674,6 @@
   margin: 0.35rem 0 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
@@ -3751,7 +3767,7 @@
   margin: 0.35rem 0 0;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--run);
+  border-left: 3px solid var(--border-strong);
   border-radius: var(--radius-sm, 4px);
   background: var(--surface-sunken);
   color: var(--ink);
@@ -3821,8 +3837,6 @@
 .reveal-fact dt {
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--ink-muted);
   font-weight: var(--weight-semibold);
 }

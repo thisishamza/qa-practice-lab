@@ -7,6 +7,7 @@ export function PerformanceHubPage() {
   return (
     <LabHub
       trackLabel="Performance testing"
+      mark="performance"
       title="Performance Testing"
       description="Measure before you optimise — run bounded, same-origin load tests against the practice API, read percentiles honestly, and learn the baseline → load → stress → spike ladder with scored exercises and three seeded performance hunts."
       primaryAction={{ to: '/performance/workspace', label: 'Open the load runner' }}
@@ -16,17 +17,17 @@ export function PerformanceHubPage() {
       capabilities={[
         {
           to: '/performance/workspace',
-          title: 'A · Load runner',
+          title: 'Load runner',
           copy: 'Configurable VUs, ramp-up, duration and rate guard against a first-party endpoint allowlist — measured in your browser, never fabricated, never unbounded. p50/p90/p95/p99 honestly gated by sample size.',
         },
         {
           to: '/performance/exercises/perf-bgn-baseline-01',
-          title: 'B · Scored exercises',
+          title: 'Scored exercises',
           copy: 'Twelve exercises: baseline, load, stress and spike design, percentile interpretation, bottleneck triage, cache reasoning, N+1 detection and capacity statements — all scored server-side.',
         },
         {
           to: '/scenarios',
-          title: 'C · Three performance hunts',
+          title: 'Three performance hunts',
           copy: 'A uniformly slow catalogue, deep-pagination degradation past page 3, and an N+1 list assembly — each reproducible with the runner, each isolated to your bug-hunt session.',
         },
       ]}

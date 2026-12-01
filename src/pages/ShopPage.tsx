@@ -165,10 +165,6 @@ export function ShopPage() {
         description="Browse the full Meridian Outfitters catalogue. Prices and stock are synthetic — nothing here can be purchased."
       />
 
-      <p className="catalogue-availability">
-        Fictional practice storefront · API-backed catalogue · simulated payment at checkout
-      </p>
-
       <ShopFilterBar
         query={draft}
         onQueryChange={setDraft}

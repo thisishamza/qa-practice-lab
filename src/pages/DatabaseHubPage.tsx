@@ -9,6 +9,7 @@ import { Icon } from '../components/ui/Icon'
 import { SQL_EXERCISES, type SqlExerciseDifficulty } from '../data/sqlExercises'
 import { scenarios } from '../data/scenarios'
 import { fetchProgress } from '../features/practice/api'
+import { LabMark } from '../features/labs/LabMark'
 import type { ProgressResponse } from '../shared/learning'
 
 type Facet = 'all' | SqlExerciseDifficulty | 'testing'
@@ -49,17 +50,17 @@ const BANDS: readonly { difficulty: SqlExerciseDifficulty; label: string; blurb:
   { difficulty: 'advanced', label: 'Advanced', blurb: 'Transactions, integrity, window functions and optimization checks.' },
 ]
 
-function bandRing(completed: number, total: number) {
+function bandProgressBar(completed: number, total: number) {
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100)
   return (
-    <span
-      className="band-ring"
-      role="img"
-      aria-label={`${completed} of ${total} passed`}
-      style={{ ['--band-pct' as string]: `${pct}%` }}
-    >
-      <span className="band-ring-value">{pct}%</span>
-    </span>
+    <div className="band-progress" role="img" aria-label={`${completed} of ${total} passed`}>
+      <span className="band-progress-track">
+        <span className="band-progress-fill" style={{ width: `${pct}%` }} />
+      </span>
+      <span className="band-progress-value">
+        {completed} of {total}
+      </span>
+    </div>
   )
 }
 
@@ -144,6 +145,7 @@ export function DatabaseHubPage() {
             </span>
           </div>
           <div className="workspace-body">
+            <LabMark kind="database" />
             <p className="workspace-line">
               <strong>Meridian Outfitters</strong> — an outdoors retailer, fictional to the last row:
               118 customers, 228 orders, line items, synthetic payments and addresses. Integer-cent
@@ -196,7 +198,6 @@ export function DatabaseHubPage() {
             const total = stats?.total ?? 0
             return (
               <div key={band.difficulty} className="database-band">
-                {progressState === 'ready' ? bandRing(done, total) : <span className="band-ring band-ring-muted" aria-hidden="true" />}
                 <div>
                   <h3 className="database-band-title">{band.label}</h3>
                   <p className="database-band-blurb">{band.blurb}</p>
@@ -204,6 +205,7 @@ export function DatabaseHubPage() {
                     <p className="database-band-note">Progress unavailable — your attempts still count.</p>
                   ) : null}
                 </div>
+                {progressState === 'ready' ? bandProgressBar(done, total) : null}
               </div>
             )
           })}

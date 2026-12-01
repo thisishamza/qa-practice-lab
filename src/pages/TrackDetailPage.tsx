@@ -25,7 +25,7 @@ export function TrackDetailPage() {
         <Breadcrumbs
           items={[
             { label: 'Dashboard', to: '/' },
-            { label: 'Learning paths', to: '/tracks' },
+            { label: 'Learning tracks', to: '/tracks' },
             { label: 'Not found' },
           ]}
         />
@@ -61,7 +61,7 @@ export function TrackDetailPage() {
       <Breadcrumbs
         items={[
           { label: 'Dashboard', to: '/' },
-          { label: 'Learning paths', to: '/tracks' },
+          { label: 'Learning tracks', to: '/tracks' },
           { label: track.name },
         ]}
       />

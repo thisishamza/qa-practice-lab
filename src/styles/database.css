@@ -283,8 +283,6 @@
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .sql-dml-line {
@@ -325,8 +323,6 @@
   color: var(--ink-strong);
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   z-index: 1;
   font-weight: var(--weight-semibold);
 }
@@ -447,8 +443,6 @@
 .schema-column-table th {
   color: var(--ink-subtle);
   font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .schema-col-name {
@@ -484,7 +478,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   font-weight: var(--weight-semibold);
 }
 
@@ -550,7 +543,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   font-weight: var(--weight-semibold);
 }
 
@@ -696,7 +688,6 @@
   color: var(--ink-strong);
   font-size: var(--text-meta);
   font-weight: var(--weight-semibold);
-  text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
@@ -839,35 +830,40 @@
 
 .database-band {
   display: flex;
+  flex-direction: column;
   gap: 0.75rem;
-  align-items: center;
   padding: 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
 }
 
-.band-ring {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background:
-    radial-gradient(var(--surface-raised) 55%, transparent 56%),
-    conic-gradient(var(--run) var(--band-pct, 0%), var(--surface-sunken) 0);
+.band-progress {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: auto;
 }
 
-.band-ring-muted {
+.band-progress-track {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
   background: var(--surface-sunken);
 }
 
-.band-ring-value {
+.band-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+}
+
+.band-progress-value {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
   font-size: var(--text-micro);
-  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
 }
 
 .database-band-title {

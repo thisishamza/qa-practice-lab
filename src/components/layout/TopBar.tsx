@@ -254,7 +254,7 @@ export function TopBar({
               id="global-search-input"
               className="global-search-input"
               type="search"
-              placeholder="Search exercises, guides, labs, store"
+              placeholder="Search the lab"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value)

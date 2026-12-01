@@ -78,7 +78,7 @@ export function PracticePage() {
           title="Two modes, one shop"
           description="The same fictional shop runs in both modes — clean mode behaves as specified; bug-hunt mode enables deliberate defects."
         />
-        <div className="split-grid">
+        <div className="split-grid mode-grid">
           <div className="panel mode-card">
             <h3 className="mode-card-title">
               <Icon name="check" size={16} /> Clean mode

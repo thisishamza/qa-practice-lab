@@ -54,7 +54,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-card-actions">
         <Button
           size="sm"
-          variant={outOfStock ? 'secondary' : 'primary'}
+          variant="secondary"
           onClick={() => void handleAdd()}
           disabled={outOfStock || pending || adding}
           loading={adding}

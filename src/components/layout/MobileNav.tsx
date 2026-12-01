@@ -130,7 +130,6 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 ) : null}
                 {group.label}
               </p>
-              <p className="mobile-nav-group-note">{group.note}</p>
               {(group.id === 'practice-app' && isStaff ? [...group.items, staffNavItem] : group.items).map((item) => {
                 const active = isNavItemActive(item, pathname)
 
