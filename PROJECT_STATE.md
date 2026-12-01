@@ -4688,5 +4688,10 @@ GitHub issue #16 (audit finding F-021, audit P2) is closed.
   `27dd0d1` (the `/login` unslop fixes), via `npx wrangler pages deploy dist` (built output
   `index-nOpIK6C_.js`, 469.19 kB / gzip 143.93 kB). Production serves this follow-up release.
   `/api/health` → `schemaVersion` **14**.
+  **Re-deployed 2026-12-01 (crawler fix):** release deployment
+  **`2876a9a9-1257-4386-b654-e48d0a803bd0`** from commit `fde08e2` on `main` — source
+  `fde08e2` (added `public/robots.txt`, Allow: /), via `npx wrangler pages deploy dist`
+  (built output `index-nOpIK6C_.js`, 469.19 kB / gzip 143.93 kB). Production serves this
+  release; `/robots.txt` now returns `text/plain` (was the SPA HTML fallback).
 
 
