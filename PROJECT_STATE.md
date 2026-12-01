@@ -4698,5 +4698,13 @@ GitHub issue #16 (audit finding F-021, audit P2) is closed.
   `3b8a074` (added `public/sitemap.xml` + `Sitemap:` line in `robots.txt`), via
   `npx wrangler pages deploy dist` (built output `index-nOpIK6C_.js`, 469.19 kB / gzip
   143.93 kB). Production serves this release; `/sitemap.xml` → `200 application/xml`.
+  **Re-deployed 2026-12-01 (prerender):** release deployment
+  **`8c29737f-68b8a75-addf-ecb9d6c01e72`** from commit `a0f96d6` on `main` — source
+  `a0f96d6` (added `scripts/prerender.mjs`, custom Playwright-Chromium static prerender of
+  10 public routes into `dist/`), via `npx wrangler pages deploy dist` (built output
+  `index-nOpIK6C_.js`, 469.19 kB / gzip 143.93 kB). Production serves this release; `/login`
+  and `/` were verified to return the prerendered HTML (login 16,436 B; index prerendered).
+  The third-party `vite-plugin-prerender` integration was attempted and **abandoned** (CJS/ESM
+  incompatibility with Vite 7); replaced by the custom script.
 
 
