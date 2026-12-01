@@ -4683,5 +4683,10 @@ GitHub issue #16 (audit finding F-021, audit P2) is closed.
   this unslop release. `/api/health` should be re-checked for the new `schemaVersion`.
   Release documentation for this deployment: `docs/phase-5-exit-audit.md` / `PROJECT_STATE.md` §20
   record the pre-unslop deployment `18db4007`; §45 supersedes for the unslop pass.
+  **Re-deployed 2026-12-01 (login unslop follow-up):** release deployment
+  **`70c5ba7f-c167-436b-bea6-7db449dad598`** from commit `27dd0d1` on `main` — source
+  `27dd0d1` (the `/login` unslop fixes), via `npx wrangler pages deploy dist` (built output
+  `index-nOpIK6C_.js`, 469.19 kB / gzip 143.93 kB). Production serves this follow-up release.
+  `/api/health` → `schemaVersion` **14**.
 
 
