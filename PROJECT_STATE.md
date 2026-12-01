@@ -4676,4 +4676,12 @@ GitHub issue #16 (audit finding F-021, audit P2) is closed.
   `npm run check && npm run build && npx wrangler pages deploy dist` release path if
   authorized.
 
+- **Deployed 2026-12-01 (authorized this pass):** release deployment
+  **`f2075f74-e765-4145-985e-abcae6051fa7`** from commit `7b30981` on `main` — source
+  `7b30981` (the unslop-pass commit on top of `695e3aa`), via `npx wrangler pages deploy dist`
+  (built output `index-CIRxmk9J.js`, 469.19 kB / gzip 143.94 kB). Production is now serving
+  this unslop release. `/api/health` should be re-checked for the new `schemaVersion`.
+  Release documentation for this deployment: `docs/phase-5-exit-audit.md` / `PROJECT_STATE.md` §20
+  record the pre-unslop deployment `18db4007`; §45 supersedes for the unslop pass.
+
 
