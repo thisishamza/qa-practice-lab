@@ -1,0 +1,85 @@
+// Prerender key public routes to static HTML in dist/ for crawler/AI visibility.
+// Serves the built app locally, renders each route in headless Chromium, and
+// writes the resulting HTML next to the built assets.
+
+import http from 'node:http'
+import fs from 'node:fs'
+import path from 'node:path'
+import pw from '/home/muhammad-hamza/.npm/_npx/86170c4cd1c5da32/node_modules/playwright/index.js'
+
+const distDir = path.resolve(process.cwd(), 'dist')
+const routes = [
+  { route: '/', output: 'index.html' },
+  { route: '/login', output: 'login.html' },
+  { route: '/shop', output: 'shop.html' },
+  { route: '/about', output: 'about.html' },
+  { route: '/guides', output: 'guides.html' },
+  { route: '/tracks', output: 'tracks.html' },
+  { route: '/scenarios', output: 'scenarios.html' },
+  { route: '/progress', output: 'progress.html' },
+  { route: '/practice', output: 'practice.html' },
+  { route: '/api-reference', output: 'api-reference.html' },
+]
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.wasm': 'application/wasm',
+}
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    let urlPath = req.url.split('?')[0]
+    if (urlPath.length > 1 && urlPath.endsWith('/')) urlPath = urlPath.slice(0, -1)
+    const filePath = path.normalize(path.join(distDir, urlPath))
+    if (!filePath.startsWith(distDir)) {
+      res.writeHead(403).end('forbidden')
+      return
+    }
+    const candidates = [filePath, path.join(filePath, 'index.html')]
+    for (const candidate of candidates) {
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        res.writeHead(200, { 'content-type': MIME[path.extname(candidate)] ?? 'application/octet-stream' })
+        fs.createReadStream(candidate).pipe(res)
+        return
+      }
+    }
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+    fs.createReadStream(path.join(distDir, 'index.html')).pipe(res)
+  })
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => resolve(server))
+  })
+}
+
+const browser = await pw.chromium.launch({
+  executablePath: '/home/muhammad-hamza/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+})
+const server = await startServer()
+const port = server.address().port
+const results = []
+
+try {
+  for (const { route, output } of routes) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    try {
+      await page.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: 'load', timeout: 30000 })
+      await page.waitForTimeout(1800)
+      const html = await page.content()
+      fs.writeFileSync(path.join(distDir, output), html)
+      results.push({ route, output, bytes: html.length, hasDoctype: /<!doctype/i.test(html) })
+    } finally {
+      await page.close()
+    }
+  }
+} finally {
+  await browser.close()
+  await new Promise((resolve) => server.close(resolve))
+}
+
+console.log(JSON.stringify(results, null, 2))
