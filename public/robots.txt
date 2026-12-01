@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# QA Practice Lab — safe, structured learning environment for software testing.
+# Content is client-rendered; see PROJECT_STATE.md §20/§45 for deployment state.
