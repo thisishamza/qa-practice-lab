@@ -135,10 +135,6 @@ export function LoginPage() {
         description="Practice the customer sign-in flow with synthetic accounts. This is a fictional training environment — authentication here checks a training fixture, never a real identity."
       />
 
-      <p className="catalogue-availability">
-        Fictional training accounts · synthetic data only · no real identity checks
-      </p>
-
       {loadState.status === 'loading' ? (
         <LoadingState label="Checking your session…" />
       ) : null}
@@ -158,7 +154,7 @@ export function LoginPage() {
       ) : null}
 
       {loadState.status === 'ready' && !signedIn ? (
-        <div className="cart-layout">
+        <div className="auth-layout">
           <form
             className="checkout-form"
             noValidate
