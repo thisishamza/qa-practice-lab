@@ -296,3 +296,180 @@ export function countScenariosByStatus(
     { planned: 0, 'in-design': 0, ready: 0 },
   )
 }
+
+/* --------------------------------------------------------------------------
+ * Zero-results recovery (issue #18 / HU-002 / SIM-NEW-1)
+ *
+ * A dead end — "0 results, clear the filters" — teaches a beginner that the
+ * lab has nothing for them. These planners return *suggestions*, never fake
+ * results: every suggestion is a real link into a real, non-empty view.
+ * ----------------------------------------------------------------------- */
+
+/** A facet that, if reset, would yield at least one result. */
+export type RelaxableFacetKey = 'query' | 'trackId' | 'difficulty' | 'mode' | 'status' | 'category' | 'hunt'
+
+export interface RelaxableFacet {
+  key: RelaxableFacetKey
+  /** How many scenarios would match if only this facet were reset. */
+  count: number
+}
+
+const RELAX_ORDER: readonly RelaxableFacetKey[] = [
+  'query',
+  'trackId',
+  'category',
+  'mode',
+  'difficulty',
+  'status',
+  'hunt',
+]
+
+function resetFacet(filters: ScenarioFilters, key: RelaxableFacetKey): ScenarioFilters {
+  switch (key) {
+    case 'query':
+      return { ...filters, query: '' }
+    case 'trackId':
+      return { ...filters, trackId: 'all' }
+    case 'difficulty':
+      return { ...filters, difficulty: 'all' }
+    case 'mode':
+      return { ...filters, mode: 'all' }
+    case 'status':
+      return { ...filters, status: 'all' }
+    case 'category':
+      return { ...filters, category: 'all' }
+    case 'hunt':
+      return { ...filters, hunt: 'all' }
+  }
+}
+
+/**
+ * Which single facet is responsible for the empty result set, and how many
+ * scenarios resetting it would reveal. Only *active* facets are considered,
+ * and only those that actually recover results — so the caller never offers a
+ * button that leaves the page empty.
+ */
+export function planFacetRecovery(
+  scenarios: readonly Scenario[],
+  filters: ScenarioFilters,
+): RelaxableFacet[] {
+  const active: RelaxableFacetKey[] = [
+    ...(filters.query.trim() ? (['query'] as const) : []),
+    ...(filters.trackId !== 'all' ? (['trackId'] as const) : []),
+    ...(filters.difficulty !== 'all' ? (['difficulty'] as const) : []),
+    ...(filters.mode !== 'all' ? (['mode'] as const) : []),
+    ...(filters.status !== 'all' ? (['status'] as const) : []),
+    ...(filters.category !== 'all' ? (['category'] as const) : []),
+    ...(filters.hunt !== 'all' ? (['hunt'] as const) : []),
+  ]
+
+  const recovery: RelaxableFacet[] = []
+  for (const key of RELAX_ORDER) {
+    if (!active.includes(key)) {
+      continue
+    }
+    const count = filterScenarios(scenarios, resetFacet(filters, key)).length
+    if (count > 0) {
+      recovery.push({ key, count })
+    }
+  }
+  return recovery
+}
+
+/**
+ * Novice query → catalogue destinations, for the zero-results state.
+ *
+ * Terms like "web" are how a beginner describes the work, but they appear
+ * nowhere in the catalogue's own vocabulary, so a literal substring match
+ * finds nothing. This is a small, explicit alias table — a search aid, not
+ * content: each target is a real track that really has scenarios.
+ */
+const NOVICE_QUERY_ALIASES: Record<string, readonly TrackId[]> = {
+  web: ['manual-testing', 'ui-automation', 'accessibility-testing'],
+  website: ['manual-testing', 'ui-automation'],
+  browser: ['manual-testing', 'ui-automation'],
+  frontend: ['ui-automation', 'manual-testing'],
+  ui: ['ui-automation', 'accessibility-testing'],
+  ux: ['ui-automation', 'accessibility-testing'],
+  e2e: ['ui-automation'],
+  api: ['api-testing', 'api-automation'],
+  rest: ['api-testing'],
+  endpoint: ['api-testing'],
+  endpoints: ['api-testing'],
+  backend: ['api-testing', 'database-testing'],
+  sql: ['database-testing'],
+  database: ['database-testing'],
+  data: ['database-testing'],
+  security: ['security-testing'],
+  vuln: ['security-testing'],
+  injection: ['security-testing'],
+  auth: ['auth-testing'],
+  login: ['auth-testing'],
+  session: ['auth-testing'],
+  performance: ['performance-testing'],
+  load: ['performance-testing'],
+  stress: ['performance-testing'],
+  slow: ['performance-testing'],
+  contract: ['contract-testing'],
+  schema: ['contract-testing'],
+  integration: ['contract-testing'],
+  microservice: ['microservices-testing'],
+  microservices: ['microservices-testing'],
+  event: ['microservices-testing', 'async-testing'],
+  queue: ['async-testing'],
+  async: ['async-testing'],
+  accessibility: ['accessibility-testing'],
+  a11y: ['accessibility-testing'],
+  screenreader: ['accessibility-testing'],
+  keyboard: ['accessibility-testing'],
+  cart: ['manual-testing'],
+  checkout: ['manual-testing'],
+  shop: ['manual-testing'],
+  storefront: ['manual-testing'],
+  bug: ['manual-testing'],
+  defect: ['manual-testing'],
+  exploratory: ['manual-testing'],
+}
+
+function queryTokens(query: string): string[] {
+  return query
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 2)
+}
+
+/**
+ * Tracks a zero-result query plausibly points at: alias hits first, then a
+ * token overlap against track names, taglines and descriptions. Returns only
+ * tracks that actually list scenarios, so a suggestion is never a dead link.
+ */
+export function suggestTracksForQuery(
+  query: string,
+  scenarios: readonly Scenario[],
+  tracks: readonly { id: TrackId; name: string; tagline: string; description: string }[],
+): TrackId[] {
+  const tokens = queryTokens(query)
+  if (tokens.length === 0) {
+    return []
+  }
+
+  const listed = countScenariosByTrack(scenarios)
+  const suggested = new Set<TrackId>()
+
+  for (const token of tokens) {
+    for (const trackId of NOVICE_QUERY_ALIASES[token] ?? []) {
+      suggested.add(trackId)
+    }
+  }
+
+  if (suggested.size === 0) {
+    for (const track of tracks) {
+      const haystack = `${track.name} ${track.tagline} ${track.description}`.toLowerCase()
+      if (tokens.some((token) => haystack.includes(token))) {
+        suggested.add(track.id)
+      }
+    }
+  }
+
+  return tracks.filter((track) => suggested.has(track.id) && (listed[track.id] ?? 0) > 0).map((track) => track.id)
+}

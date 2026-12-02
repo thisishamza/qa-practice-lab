@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom'
 import { learningTracks } from '../data/tracks'
 import { scenarios } from '../data/scenarios'
 import { countScenariosByTrack, countScenariosByStatus } from '../lib/catalog'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Breadcrumbs } from '../components/ui/PageChrome'
+import { Callout } from '../components/ui/Callout'
 import { TrackCard } from '../features/tracks/TrackCard'
 
 export function TracksPage() {
@@ -31,6 +33,18 @@ export function TracksPage() {
         every page — {availability.ready} of the {scenarios.length} catalogued scenarios are
         runnable today.
       </p>
+
+      {/* HU-006: the cards mix planned placeholders with runnable entries, and
+          the level meter grades the track — not every exercise inside it. Both
+          readings need saying once, before the grid. */}
+      <Callout tone="info" title="How to read these cards" icon="search">
+        <strong>Planned</strong> counts every exercise mapped to the track, including placeholders
+        that are not runnable yet. <strong>Listed</strong> counts the scenarios you can actually
+        open today — a lower listed count is the normal build-out state, not a broken track. The
+        level meter grades the <strong>track</strong> as a whole; individual exercises carry their
+        own difficulty, so a track can contain easier and harder work than its meter suggests.{' '}
+        <Link to="/scenarios">Every exercise's status is in the catalogue</Link>.
+      </Callout>
 
       <h2 className="sr-only">Learning tracks</h2>
       <div className="track-grid">

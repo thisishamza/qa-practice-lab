@@ -29,8 +29,8 @@ export interface SearchResultGroup {
 }
 
 const LAB_DESTINATIONS: readonly (SearchResult & { keywords: string })[] = [
-  { id: 'lab-api-console', type: 'lab', title: 'API console', context: 'Send requests to the practice API', to: '/api-lab', keywords: 'api console requests lab same-origin' },
-  { id: 'lab-api-reference', type: 'lab', title: 'API reference', context: 'The documented API contract', to: '/api-reference', keywords: 'api reference openapi contract documentation' },
+  { id: 'lab-api-console', type: 'lab', title: 'API Lab', context: 'Send requests to the practice API', to: '/api-lab', keywords: 'api lab console requests same-origin' },
+  { id: 'lab-api-reference', type: 'lab', title: 'API Reference', context: 'The documented API contract', to: '/api-reference', keywords: 'api reference openapi contract documentation' },
   { id: 'lab-sql', type: 'lab', title: 'SQL playground', context: 'Query the practice dataset in your browser', to: '/database', keywords: 'sql database playground query sqlite' },
   { id: 'lab-contract', type: 'lab', title: 'Contract testing', context: 'Validate and diff API contracts', to: '/contract', keywords: 'contract validate diff schema consumer provider' },
   { id: 'lab-performance', type: 'lab', title: 'Performance testing', context: 'Measured load testing, safely bounded', to: '/performance', keywords: 'performance load latency throughput runner' },
@@ -50,7 +50,7 @@ const GROUP_LABELS: Record<SearchResultType, string> = {
   exercise: 'Exercises',
   guide: 'Guides',
   lab: 'Labs',
-  store: 'Practice app',
+  store: 'Practice store',
   glossary: 'Glossary',
   track: 'Tracks',
 }

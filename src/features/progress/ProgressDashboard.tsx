@@ -142,13 +142,23 @@ export function ProgressDashboard({ state }: { state: ProgressDashboardState }) 
           title="Your activity"
           description="Every number derives from persisted attempts and reports — no estimates, no streaks."
         />
+        {/* HU-005: the units are defined before the numbers, not after, so a
+            reader never meets "0 of 34" without knowing what 34 counts. */}
+        <p className="panel-note progress-counts-legend progress-counts-legend-lead">
+          How the counts fit together: {countLabel(wiredHuntCount, 'bug hunt', 'bug hunts')} +{' '}
+          {countLabel(labExerciseCount, 'scored lab exercise', 'scored lab exercises')} ={' '}
+          {countLabel(exerciseCount, 'attemptable exercise', 'attemptable exercises')}. Each tile
+          below counts one of those units — bug hunts, lab exercises, or attempts — and only bug
+          hunts produce reports and defect discoveries. Discovery counts each bug hunt once, not
+          each distinct defect id.
+        </p>
         <div className="stat-grid">
-          <StatTile label="Attempts" value={totals.attempts} hint="across all hunts" emphasis />
+          <StatTile label="Attempts" value={totals.attempts} hint="across all exercises" emphasis />
           <StatTile label="Reports submitted" value={totals.reports} hint="one row per submission" emphasis />
           <StatTile
             label="Defects discovered"
             value={`${totals.discovered} of ${wiredHuntCount}`}
-            hint="one per bug hunt, not per defect id"
+            hint="of the bug hunts you have run"
           />
           <StatTile label="Hints used" value={totals.hintsUsed} hint="never lowers a score" />
           <StatTile
@@ -182,13 +192,6 @@ export function ProgressDashboard({ state }: { state: ProgressDashboardState }) 
             </>
           )}{' '}
           Each section below keeps its own count.
-        </p>
-        <p className="panel-note progress-counts-legend">
-          How the counts fit together: {countLabel(wiredHuntCount, 'bug hunt', 'bug hunts')} +{' '}
-          {countLabel(labExerciseCount, 'scored lab exercise', 'scored lab exercises')} ={' '}
-          {countLabel(exerciseCount, 'attemptable exercise', 'attemptable exercises')}. Only bug
-          hunts produce reports and defect discoveries; lab exercises record scored answers.
-          Discovery counts each bug hunt once, not each distinct defect id.
         </p>
         <div className="progress-discovery">
           <ProgressBar

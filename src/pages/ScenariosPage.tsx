@@ -6,12 +6,16 @@ import {
   defaultScenarioSort,
   filterScenarios,
   filtersFromSearchParams,
+  planFacetRecovery,
   sortFromSearchParams,
   sortScenarios,
+  suggestTracksForQuery,
+  type RelaxableFacetKey,
   type ScenarioFilters,
   type ScenarioSort,
 } from '../lib/catalog'
 import { scenarios } from '../data/scenarios'
+import { learningTracks, getTrack } from '../data/tracks'
 import { SQL_EXERCISES } from '../data/sqlExercises'
 import { CONTRACT_EXERCISES } from '../data/contractExercises'
 import { PERFORMANCE_EXERCISES } from '../data/performanceExercises'
@@ -56,6 +60,39 @@ export function ScenariosPage() {
   }
 
   const filtered = sortScenarios(filterScenarios(scenarios, filters), sort)
+
+  // Zero-results recovery (issue #18): offer only facets whose reset actually
+  // yields results, plus tracks the query plausibly means. Nothing here
+  // fabricates results — every suggestion leads to a real, non-empty view.
+  const recovery = filtered.length === 0 ? planFacetRecovery(scenarios, filters) : []
+  const relatedTracks =
+    filtered.length === 0 && filters.query.trim()
+      ? suggestTracksForQuery(filters.query, scenarios, learningTracks)
+      : []
+
+  function handleRelaxFacet(key: RelaxableFacetKey) {
+    applyState({ ...filters, [key]: key === 'query' ? '' : 'all' }, sort, true)
+  }
+
+  function facetLabel(key: RelaxableFacetKey): string {
+    switch (key) {
+      case 'query':
+        return 'Clear the search'
+      case 'trackId':
+        return 'Any track'
+      case 'difficulty':
+        return 'Any difficulty'
+      case 'mode':
+        return 'Any mode'
+      case 'status':
+        return 'Any status'
+      case 'category':
+        return 'Any category'
+      case 'hunt':
+        return 'Any exercise type'
+    }
+  }
+
   const availability = countScenariosByStatus(scenarios)
   const wiredHunts = scenarios.filter((scenario) => scenario.huntId).length
   const huntCount = (prefix: string) =>
@@ -102,7 +139,7 @@ export function ScenariosPage() {
         </div>
         <p className="panel-note">
           API practice lives in the catalogue below — filter by track “API testing” or open the{' '}
-          <Link to="/api-lab">API console</Link>.
+          <Link to="/api-lab">API Lab</Link>.
         </p>
       </section>
 
@@ -153,16 +190,53 @@ export function ScenariosPage() {
         <EmptyState
           title="No scenarios match those filters"
           description={
-            filters.query
-              ? `Nothing matches “${filters.query}” with the current filters. Try a broader term or clear the filters.`
-              : 'The current filters exclude everything. Try removing some of them to see more of the catalogue.'
+            <>
+              {filters.query
+                ? `Nothing matches “${filters.query}” with the current filters.`
+                : 'The current filters exclude everything.'}{' '}
+              {recovery.length > 0
+                ? 'Try one of these instead:'
+                : 'Try a broader term or clear the filters.'}
+              {relatedTracks.length > 0 ? (
+                <>
+                  {' '}
+                  Or jump to a track that covers this:{' '}
+                  {relatedTracks.map((trackId, index) => {
+                    const track = getTrack(trackId)
+                    if (!track) return null
+                    return (
+                      <span key={trackId}>
+                        {index > 0 ? ' · ' : ''}
+                        <Link to={`/scenarios?track=${track.id}`}>{track.name}</Link>
+                      </span>
+                    )
+                  })}
+                  .
+                </>
+              ) : null}
+            </>
           }
           icon="filter"
           action={
-            <Button size="sm" onClick={handleClearAll}>
-              <Icon name="reset" size={16} />
-              Clear all
-            </Button>
+            <div className="button-row">
+              {recovery.map((facet) => (
+                <Button
+                  key={facet.key}
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => handleRelaxFacet(facet.key)}
+                >
+                  <Icon name="reset" size={16} />
+                  {facetLabel(facet.key)}
+                  {' · '}
+                  {facet.count} {facet.count === 1 ? 'match' : 'matches'}
+                </Button>
+              ))}
+              <Button size="sm" onClick={handleClearAll}>
+                <Icon name="reset" size={16} />
+                Clear all
+              </Button>
+            </div>
           }
         />
       )}

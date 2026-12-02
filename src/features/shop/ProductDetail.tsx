@@ -156,6 +156,18 @@ export function ProductDetail({ product }: { product: Product }) {
               <span>{error}</span>
             </p>
           ) : null}
+          {/* Mounted live region (issue #17): announces the successful add once
+              and doubles as visible confirmation with the quantity added. */}
+          <p className="cart-line-note cart-line-note-success" role="status" aria-live="polite">
+            {added ? (
+              <>
+                <Icon name="check" size={16} />
+                <span>
+                  {quantity} × {product.name} added to your cart.
+                </span>
+              </>
+            ) : null}
+          </p>
           <Link className="text-link" to="/cart">
             View the cart
             <Icon name="arrow-right" size={16} />

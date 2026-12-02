@@ -217,7 +217,7 @@ export function CartView({
 
       <PageHeader
         eyebrow="Meridian Outfitters"
-        title="Your cart"
+        title="Cart"
         description="A practice cart scoped to this browser session. Prices and totals are recalculated on the server for every change."
       />
 

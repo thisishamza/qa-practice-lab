@@ -4708,3 +4708,54 @@ GitHub issue #16 (audit finding F-021, audit P2) is closed.
   incompatibility with Vite 7); replaced by the custom script.
 
 
+
+## 46. Full-audit remediation pass round 2 — homepage, filters, nav drift, legends, F10 follow-up (2026-12-02)
+
+- **Context:** continuation of the 2026-12-01/12-02 full-audit remediation plan. The
+  maintainer-approved goals were: homepage heading + simplified catalogue filters, clearer
+  challenge instructions, bug-hunt workflow clarity, progress states, storefront preservation,
+  lab instructions, responsive 360–1440, WCAG AA, regression tests, dated documentation +
+  improvement report.
+- **Fixed this session (all uncommitted working-tree changes; NOT deployed):**
+  1. **Homepage (Slice 2):** H1 → `Learn software testing by actually testing software.` and
+     the description now derives from the real `learningTracks.length` instead of the
+     hardcoded "Twelve".
+  2. **Catalogue filter simplification:** primary visible row = search + difficulty + practice
+     type + sort; advanced facets (track / status / category / exercise-hunt) behind a
+     "More filters" disclosure (default collapsed, auto-open when a deep link already carries a
+     facet, e.g. `/scenarios?track=api-testing`). Mobile drawer keeps all controls (disclosure
+     hidden ≤ 860 px). Added `.filter-grid[hidden] { display: none }` so the collapsed
+     advanced row actually hides (`[hidden]` loses to author `display`).
+  3. **Nav ↔ page label drift (issue #23 follow-through):** corrected Tools labels to the real
+     page titles — `Database Testing`, `Contract Testing`, `Performance Testing`,
+     `Security Testing`, `Microservices & Event-Driven Testing`; storefront labels aligned —
+     `Shop the catalogue`, `Checkout`, `Order history`; cart H1 aligned to `Cart` so the nav
+     label `Cart` reads as the page heading.
+  4. **Issue #20:** `/` NextStepPanel gained honest alternate entry points ("Prefer to start
+     elsewhere?" → API / manual testing / bug-hunt straight away).
+  5. **Issue #21:** progress units legend moved ABOVE the stat tiles
+     (`.progress-counts-legend-lead`).
+  6. **Issue #22:** `/tracks` gained the "How to read these cards" callout (Planned vs Listed,
+     level meter grades the track).
+  7. **F10 follow-up:** `/api-reference` 360 px overflow — root cause `.response-list` implicit
+     grid track sizing to max-content plus flex `min-width: auto` on the description. Fix:
+     `grid-template-columns: minmax(0, 1fr)` + `flex-wrap` + `min-width: 0` on the row.
+- **Regression tests added this session:** `tests/lib/catalog-recovery.test.ts` (11 tests for
+  zero-state recovery planners); `tests/lib/navigation-drift.test.tsx` (18 tests rendering real
+  pages and comparing nav label ↔ h1); `tests/lib/navigation.test.ts` corrected stale
+  expectations (`Database Testing`, `Contract Testing`, `Performance Testing`, `Security
+  Testing`); `tsconfig.app.json` + `tsconfig.functions.json` registered the new JSX test file.
+- **Verification (this session):** `npm run check` green (lint + typecheck clean; vitest
+  **88 files / 1647 tests**); `npm run build` clean (entry `index-jjefCr6h.js`, 472.95 kB /
+  gzip 144.92 kB). Browser verification against the fresh build via local preview: **0 problems**
+  across 21 routes × 5 widths (360/390/768/1024/1440) × 2 themes — including heading order,
+  single-h1, landmark, unlabeled-control checks; confirmed add-to-cart live-region announcement
+  (`Sundrift Pocket Compass added to your cart. View the cart`), filter split + disclosure
+  behaviour, zero-results recovery (`q=web` → track suggestions + relax buttons), hunt CTA within
+  fold, progress legend above tiles, `/tracks` callout.
+- **Not done:** no deploy, no push, no production migration; changes uncommitted in the working
+  tree. Improvement report pending this turn.
+- **Next action:** maintainer review of this pass, then commit + normal release path
+  (`npm run check && npm run build && npx wrangler pages deploy dist`) only with explicit
+  approval.
+

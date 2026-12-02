@@ -32,8 +32,8 @@ export function DashboardPage() {
     <div className="stack">
       <PageHeader
         eyebrow="QA learning environment"
-        title="Practise testing across the whole stack."
-        description={`Twelve learning tracks, ${scenarios.length} catalogued scenarios — ${availability.ready} ready to run — and ${guides.length} practical guides. Start with the path below — every page is labelled with exactly what is usable today.`}
+        title="Learn software testing by actually testing software."
+        description={`${learningTracks.length} learning tracks, ${scenarios.length} catalogued scenarios — ${availability.ready} ready to run — and ${guides.length} practical guides. Start with the path below — every page is labelled with exactly what is usable today.`}
         actions={
           <div className="button-row">
             <Link className="button" to="/scenarios">

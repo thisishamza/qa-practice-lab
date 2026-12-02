@@ -27,14 +27,14 @@ describe('searchSite', () => {
     expect(hit?.to).toBe('/guides/guide-manual-test-design')
   })
 
-  it('matches store destinations in the Practice app group, not Labs', () => {
+  it('matches store destinations in the Practice store group, not Labs', () => {
     const groups = searchSite('cart')
     const labs = groups.find((group) => group.type === 'lab')
     const store = groups.find((group) => group.type === 'store')
 
     expect(labs?.results.map((result) => result.id) ?? []).not.toContain('store-cart')
     expect(store?.results.map((result) => result.id)).toContain('store-cart')
-    expect(store?.label).toBe('Practice app')
+    expect(store?.label).toBe('Practice store')
     expect(store?.results.find((result) => result.id === 'store-cart')?.to).toBe('/cart')
   })
 
@@ -78,7 +78,7 @@ describe('searchSite', () => {
 
     for (const group of groups) {
       expect(group.results.length).toBeLessThanOrEqual(4)
-      expect(['Exercises', 'Guides', 'Labs', 'Practice app', 'Glossary', 'Tracks']).toContain(group.label)
+      expect(['Exercises', 'Guides', 'Labs', 'Practice store', 'Glossary', 'Tracks']).toContain(group.label)
     }
   })
 
