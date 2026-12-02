@@ -48,6 +48,7 @@
     "tests/pages/login-signin.test.tsx",
     "tests/pages/glossary-page.test.tsx",
     "tests/pages/scenario-first-hunt-tour.test.tsx",
-    "tests/pages/scenarios-page.test.tsx"
+    "tests/pages/scenarios-page.test.tsx",
+    "tests/lib/navigation-drift.test.tsx"
   ]
 }

@@ -9,14 +9,14 @@ interface SidebarProps {
 }
 
 export function Sidebar({ collapsed, onToggleCollapsed }: SidebarProps) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { customer } = useAuth()
   const isStaff = customer?.role === 'staff' && customer.status === 'active'
   const aboutActive = pathname === '/about'
 
   function renderItems(items: typeof navGroups[number]['items']) {
     return items.map((item) => {
-      const active = isNavItemActive(item, pathname)
+      const active = isNavItemActive(item, pathname, search)
 
       return (
         <li key={item.to}>

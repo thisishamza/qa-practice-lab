@@ -993,6 +993,49 @@
   gap: 0.7rem;
 }
 
+/* `[hidden]` must win over the grid display above — author rules beat the UA
+   stylesheet, so the collapsed advanced row would otherwise stay visible. */
+.filter-grid[hidden] {
+  display: none;
+}
+
+/* "More filters" disclosure (simplified default filter row). */
+.filter-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.filter-disclosure:hover {
+  border-color: var(--ink-subtle);
+  background: var(--surface-raised, var(--surface));
+}
+
+.filter-disclosure:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.filter-disclosure-chevron {
+  transition: transform var(--transition);
+}
+
+.filter-disclosure-chevron.is-open {
+  transform: rotate(180deg);
+}
+
 .filter-field {
   min-width: 0;
 }
@@ -1786,6 +1829,12 @@
     display: none;
   }
 
+  /* The drawer owns every facet on mobile — the desktop disclosure would be a
+     second, dead way to reach the same controls. */
+  .filter-disclosure {
+    display: none;
+  }
+
   .filter-mobile-row {
     display: flex;
   }
@@ -2370,6 +2419,16 @@
 .cart-line-note svg {
   flex: 0 0 auto;
   margin-top: 0.1rem;
+}
+
+/* Success live region (issue #17): mounted at all times so the insertion is
+   announced, but visually collapsed while empty so it adds no stray spacing. */
+.cart-line-note:empty {
+  display: none;
+}
+
+.cart-line-note-success {
+  color: var(--run-ink);
 }
 
 .cart-qty {

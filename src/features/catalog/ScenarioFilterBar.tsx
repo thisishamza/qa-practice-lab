@@ -44,18 +44,82 @@ interface FilterControlsProps {
   sort: ScenarioSort
   onFiltersChange: (filters: ScenarioFilters) => void
   onSortChange: (sort: ScenarioSort) => void
+  /** `primary` = always visible; `advanced` = behind the disclosure. */
+  group: 'primary' | 'advanced'
 }
 
-/** The six catalogue controls shared by the desktop grid and the mobile drawer. */
+/**
+ * The catalogue controls, split into two groups so the first row stays short
+ * (issue: simplified filters). `primary` holds what a beginner reaches for
+ * first — search sits above, then difficulty and practice type; `advanced`
+ * holds the narrowing facets that most sessions never need. Both groups share
+ * one rendering path so a control can never drift between desktop and drawer.
+ */
 function FilterControls({
   idPrefix,
   filters,
   sort,
   onFiltersChange,
   onSortChange,
+  group,
 }: FilterControlsProps) {
   function update<K extends keyof ScenarioFilters>(key: K, value: ScenarioFilters[K]) {
     onFiltersChange({ ...filters, [key]: value })
+  }
+
+  if (group === 'primary') {
+    return (
+      <>
+        <div className="filter-field">
+          <label htmlFor={`${idPrefix}-difficulty`}>Difficulty</label>
+          <select
+            id={`${idPrefix}-difficulty`}
+            value={filters.difficulty}
+            onChange={(event) =>
+              update('difficulty', event.target.value as Difficulty | 'all')
+            }
+          >
+            <option value="all">Any difficulty</option>
+            {difficultyOrder.map((difficulty) => (
+              <option key={difficulty} value={difficulty}>
+                {difficultyLabels[difficulty]}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filter-field">
+          <label htmlFor={`${idPrefix}-mode`}>Practice type</label>
+          <select
+            id={`${idPrefix}-mode`}
+            value={filters.mode}
+            onChange={(event) => update('mode', event.target.value as ScenarioMode | 'all')}
+          >
+            <option value="all">All practice types</option>
+            {modes.map((mode) => (
+              <option key={mode} value={mode}>
+                {scenarioModeLabels[mode]}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filter-field">
+          <label htmlFor={`${idPrefix}-sort`}>Sort by</label>
+          <select
+            id={`${idPrefix}-sort`}
+            value={sort}
+            onChange={(event) => onSortChange(event.target.value as ScenarioSort)}
+          >
+            {sorts.map((entry) => (
+              <option key={entry} value={entry}>
+                {scenarioSortLabels[entry]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </>
+    )
   }
 
   return (
@@ -71,40 +135,6 @@ function FilterControls({
           {learningTracks.map((track) => (
             <option key={track.id} value={track.id}>
               {track.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="filter-field">
-        <label htmlFor={`${idPrefix}-difficulty`}>Difficulty</label>
-        <select
-          id={`${idPrefix}-difficulty`}
-          value={filters.difficulty}
-          onChange={(event) =>
-            update('difficulty', event.target.value as Difficulty | 'all')
-          }
-        >
-          <option value="all">Any difficulty</option>
-          {difficultyOrder.map((difficulty) => (
-            <option key={difficulty} value={difficulty}>
-              {difficultyLabels[difficulty]}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="filter-field">
-        <label htmlFor={`${idPrefix}-mode`}>Mode</label>
-        <select
-          id={`${idPrefix}-mode`}
-          value={filters.mode}
-          onChange={(event) => update('mode', event.target.value as ScenarioMode | 'all')}
-        >
-          <option value="all">All modes</option>
-          {modes.map((mode) => (
-            <option key={mode} value={mode}>
-              {scenarioModeLabels[mode]}
             </option>
           ))}
         </select>
@@ -129,18 +159,6 @@ function FilterControls({
       </div>
 
       <div className="filter-field">
-        <label htmlFor={`${idPrefix}-hunt`}>Exercise</label>
-        <select
-          id={`${idPrefix}-hunt`}
-          value={filters.hunt}
-          onChange={(event) => update('hunt', event.target.value as ScenarioFilters['hunt'])}
-        >
-          <option value="all">All scenarios</option>
-          <option value="available">Bug-hunt exercise available</option>
-        </select>
-      </div>
-
-      <div className="filter-field">
         <label htmlFor={`${idPrefix}-category`}>Category</label>
         <select
           id={`${idPrefix}-category`}
@@ -159,20 +177,27 @@ function FilterControls({
       </div>
 
       <div className="filter-field">
-        <label htmlFor={`${idPrefix}-sort`}>Sort by</label>
+        <label htmlFor={`${idPrefix}-hunt`}>Exercise</label>
         <select
-          id={`${idPrefix}-sort`}
-          value={sort}
-          onChange={(event) => onSortChange(event.target.value as ScenarioSort)}
+          id={`${idPrefix}-hunt`}
+          value={filters.hunt}
+          onChange={(event) => update('hunt', event.target.value as ScenarioFilters['hunt'])}
         >
-          {sorts.map((entry) => (
-            <option key={entry} value={entry}>
-              {scenarioSortLabels[entry]}
-            </option>
-          ))}
+          <option value="all">All scenarios</option>
+          <option value="available">Bug-hunt exercise available</option>
         </select>
       </div>
     </>
+  )
+}
+
+/** Facets that live behind the "More filters" disclosure. */
+function hasAdvancedFilters(filters: ScenarioFilters): boolean {
+  return (
+    filters.trackId !== 'all' ||
+    filters.status !== 'all' ||
+    filters.category !== 'all' ||
+    filters.hunt !== 'all'
   )
 }
 
@@ -219,7 +244,7 @@ function buildChips(
   if (filters.mode !== 'all') {
     chips.push({
       key: 'mode',
-      label: `Mode: ${scenarioModeLabels[filters.mode]}`,
+      label: `Practice type: ${scenarioModeLabels[filters.mode]}`,
       onRemove: remove('mode'),
     })
   }
@@ -266,10 +291,21 @@ export function ScenarioFilterBar({
 }: FilterProps) {
   const baseId = useId()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  // Advanced filters start open when the URL already carries one, so a deep
+  // link like /scenarios?track=api-testing shows the control that is narrowing
+  // the results. After that the disclosure is purely user-controlled — the
+  // applied-filters chips and the count badge keep the state visible even when
+  // it is collapsed, so no effect is needed to re-open it.
+  const [advancedOpen, setAdvancedOpen] = useState(() => hasAdvancedFilters(filters))
   const triggerRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
+  const advancedCount =
+    Number(filters.trackId !== 'all') +
+    Number(filters.status !== 'all') +
+    Number(filters.category !== 'all') +
+    Number(filters.hunt !== 'all')
   const facetCount = countActiveFacetFilters(filters, sort)
   const active = hasActiveFilters(filters) || sort !== 'recommended'
   const chips = buildChips(filters, sort, onFiltersChange, onSortChange)
@@ -389,14 +425,48 @@ export function ScenarioFilterBar({
         </div>
       </div>
 
-      {/* Desktop + tablet controls */}
-      <div className="filter-grid">
+      {/* Desktop + tablet: primary controls always visible, advanced behind a
+          disclosure so the default row stays short (simplified filters). */}
+      <div className="filter-grid filter-grid-primary">
         <FilterControls
           idPrefix={`${baseId}-d`}
           filters={filters}
           sort={sort}
           onFiltersChange={onFiltersChange}
           onSortChange={onSortChange}
+          group="primary"
+        />
+      </div>
+
+      <button
+        type="button"
+        className="filter-disclosure"
+        aria-expanded={advancedOpen}
+        aria-controls={`${baseId}-advanced`}
+        onClick={() => setAdvancedOpen((open) => !open)}
+      >
+        <Icon name="filter" size={16} />
+        {advancedOpen ? 'Fewer filters' : 'More filters'}
+        {advancedCount > 0 ? ` (${advancedCount})` : ''}
+        <Icon
+          name="chevron-down"
+          size={16}
+          className={advancedOpen ? 'filter-disclosure-chevron is-open' : 'filter-disclosure-chevron'}
+        />
+      </button>
+
+      <div
+        id={`${baseId}-advanced`}
+        className="filter-grid filter-grid-advanced"
+        hidden={!advancedOpen}
+      >
+        <FilterControls
+          idPrefix={`${baseId}-da`}
+          filters={filters}
+          sort={sort}
+          onFiltersChange={onFiltersChange}
+          onSortChange={onSortChange}
+          group="advanced"
         />
       </div>
 
@@ -491,6 +561,15 @@ export function ScenarioFilterBar({
                 sort={sort}
                 onFiltersChange={onFiltersChange}
                 onSortChange={onSortChange}
+                group="primary"
+              />
+              <FilterControls
+                idPrefix={`${baseId}-ma`}
+                filters={filters}
+                sort={sort}
+                onFiltersChange={onFiltersChange}
+                onSortChange={onSortChange}
+                group="advanced"
               />
             </div>
             <div className="filter-drawer-foot">

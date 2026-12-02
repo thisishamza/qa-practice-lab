@@ -113,6 +113,48 @@
   border-top: 1px solid var(--border);
 }
 
+/* Alternate entry points beside the single fixed recommended order (#20). */
+.next-step-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.15rem;
+}
+
+.next-step-alt-label {
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-kicker);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.next-step-alt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-step-alt-list li {
+  margin: 0;
+}
+
+.next-step-alt-list a {
+  color: var(--link);
+  font-size: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.next-step-alt-list a:hover {
+  color: var(--link-hover, var(--link));
+}
+
 .start-path-list {
   display: flex;
   flex-direction: column;
@@ -639,6 +681,18 @@
   margin-top: 0.35rem;
 }
 
+/* Legend placed above the tiles (HU-005) — framed so it reads as a key to
+   the numbers rather than a footnote under them. */
+.progress-counts-legend-lead {
+  margin-top: 0;
+  margin-bottom: 0.15rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--link);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+}
+
 .do-this-next-zero {
   margin: 0;
 }
@@ -1156,19 +1210,32 @@
   margin: 0;
   padding: 0;
   display: grid;
+  /* An implicit `auto` track sizes to max-content, so a long response
+     description stretched the track past its 278 px container at 360 px and
+     pushed the page into horizontal scroll. `minmax(0, 1fr)` clamps the track
+     to the container and lets each row wrap instead. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
 }
 
 .response-list li {
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
   align-items: baseline;
   color: var(--ink-muted);
   line-height: var(--leading-body);
+  min-width: 0;
 }
 
 .response-list code {
   font-family: var(--font-mono);
+}
+
+/* Flex children default to min-width: auto, which would keep the description
+   from wrapping below its longest unbreakable run. */
+.response-list li > span:not(.status-chip) {
+  min-width: 0;
 }
 
 .response-shape {

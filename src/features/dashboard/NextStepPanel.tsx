@@ -106,6 +106,24 @@ export function NextStepPanel() {
           ) : null}
         </div>
       ) : null}
+
+      {/* Issue #20: the path above is a single fixed order, so it always opens
+          on the manual-testing hunt. These are the other honest entry points —
+          each leads to a real, non-empty destination rather than a guess. */}
+      <div className="next-step-alt">
+        <p className="next-step-alt-label">Prefer to start elsewhere?</p>
+        <ul className="next-step-alt-list">
+          <li>
+            <Link to="/scenarios?track=api-testing">I want to test an API</Link>
+          </li>
+          <li>
+            <Link to="/scenarios?track=manual-testing">I want to test a website by hand</Link>
+          </li>
+          <li>
+            <Link to="/scenarios?hunt=available">I want to hunt bugs straight away</Link>
+          </li>
+        </ul>
+      </div>
     </section>
   )
 }

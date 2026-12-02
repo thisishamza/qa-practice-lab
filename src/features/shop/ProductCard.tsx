@@ -79,6 +79,20 @@ export function ProductCard({ product }: { product: Product }) {
             <span>{error}</span>
           </p>
         ) : null}
+        {/* One persistent live region per card: it announces the successful add
+            once (issue #17), stays in the DOM so repeated adds re-announce, and
+            doubles as visible confirmation for sighted users. */}
+        <p className="cart-line-note cart-line-note-success" role="status" aria-live="polite">
+          {added ? (
+            <>
+              <Icon name="check" size={16} />
+              <span>
+                {product.name} added to your cart.{' '}
+                <Link to="/cart">View the cart</Link>
+              </span>
+            </>
+          ) : null}
+        </p>
       </div>
     </article>
   )

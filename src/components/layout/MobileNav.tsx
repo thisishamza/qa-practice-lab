@@ -20,7 +20,7 @@ const focusableSelector = [
 ].join(',')
 
 export function MobileNav({ open, onClose }: MobileNavProps) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { customer } = useAuth()
   const isStaff = customer?.role === 'staff' && customer.status === 'active'
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -131,7 +131,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 {group.label}
               </p>
               {(group.id === 'practice-app' && isStaff ? [...group.items, staffNavItem] : group.items).map((item) => {
-                const active = isNavItemActive(item, pathname)
+                const active = isNavItemActive(item, pathname, search)
 
                 return (
                   <Link
