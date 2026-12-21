@@ -51,6 +51,8 @@
     "tests/pages/glossary-page.test.tsx",
     "tests/pages/scenario-first-hunt-tour.test.tsx",
     "tests/pages/scenarios-page.test.tsx",
+    "tests/pages/homepage.test.tsx",
+    "tests/pages/guides-page.test.tsx",
     "tests/lib/navigation-drift.test.tsx"
   ],
   "exclude": [

@@ -10,3 +10,4 @@ __pycache__/
 *.py[cod]
 # Local audit evidence — not for repository history (kept on disk only)
 docs/audit-screenshots/
+docs/live-production-ux-audit-2026-12-02/

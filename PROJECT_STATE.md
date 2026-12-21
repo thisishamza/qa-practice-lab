@@ -22,7 +22,7 @@
 - **FINAL UI/UX RELEASE (2026-11-18) — COMPLETE, MERGED AND DEPLOYED TO PRODUCTION.** PR #13 (https://github.com/thisishamza/qa-practice-lab/pull/13, "Complete QA Practice Lab UI/UX redesign"; base `main`, head `ui-ux-redesign`; 1 commit, 89 files, +4996/−963) was **merged with method `merge` on 2026-11-17T23:35:57Z** → merge commit **`91ba58a`** (`Merge pull request #13 from thisishamza/ui-ux-redesign`); `ui-ux-redesign` branch preserved (not deleted); local `main` fast-forwarded to `origin/main` (`main == origin/main == 91ba58a`). No branch protection, no required checks, no CI (consistent with PRs #5–#12). `npm run check` green on merged `main` (**1504/1504**, 77 files); `npm run build` clean (entry `index-CRWZaeVp.js`). **Production deployment `1573feaf-df8f-4d86-9c51-accf38d906b2`** — Environment Production, Branch `main`, **Source `91ba58a`**, created 2026-11-17 ~23:36 UTC; alias https://qa-practice-lab.pages.dev serves the byte-identical `index-CRWZaeVp.js` (SHA-256 `b4ecce05…`, verified served bytes == local build); `/api/health` → `schemaVersion: "14"`; 13 routes probed 200; **Firefox 20/20 renders clean** (1440/375 px × 10 routes); Chrome 18/20 pass — `/` and `/tracks` at 375 px hit `ERR_QUIC_PROTOCOL_ERROR`/`ERR_CONNECTION_RESET` (known local Chrome-to-edge egress block; curl and Firefox unaffected; same condition as 2026-11-17). **No migration applied; schema stays 14; no backend change.** Full record in §30. **All planned work is now released. `docs/audit-screenshots/` remains local, git-ignored, untracked and uncommitted.**
 - **F-021 RELEASE (2026-11-18) — cart affordance scoped to the Practice App commerce experience — MERGED, DEPLOYED AND VERIFIED.** `main` gained **`9e9d18e`** (`fix(topbar): scope cart affordance to commerce routes`; pushed `5a7b594..9e9d18e`; direct to `main` under maintainer authorization). The top-bar cart button/badge now renders only on commerce routes via shared `src/lib/commerceRoutes.ts` (`isCommerceRoute`, boundary-aware; consumers: `AppShell` mode banner and `TopBar` cart affordance). `npm run check` green (**1561/1561**, 79 files); `npm run build` clean. Production deployments **`9e5124a6-3a96-4351-83b8-f4ddee0a197e`** (source **`9e9d18e`**, initial release) and **`ce21586b-1ece-43bd-9943-ac5de3ef9b77`** (source **`9a81f69`**, documentation-only redeploy of final `main`); `/api/health` → `schemaVersion: "14"`; 132-render Chrome-over-CDP matrix green (presence/absence per class, badge `2` + `aria-label="Cart, 2 items"` verified via a session-scoped guest cart that was **cleared afterwards** — zero production footprint; navigation flip verified; keyboard `Tab` → `:focus-visible` verified; zero overflow/console errors). Two renders failed on local Chrome→edge network flakes and were re-verified individually. **Firefox unverified this round. Issue #16 closed.** Full record in §31.
 - **First-visit unblock slice (2026-11-29, §33):** implemented the `docs/new-user-journey-audit.md` §9 recommended slice — sign-in credentials unblocked, first-exercise start action moved above the fold (desktop + mobile action ordering), progress first-run copy + counts legend, Vite dev proxy fixed to `^/api/`. Verified: `npm run check` green (1576/1576), browser-verified via raw CDP. NOT deployed. Full record in §33.
-- **Last updated:** 2026-12/01 (full-phrase search coverage added — `SEARCH_PHRASE_ALIASES` concept aliases resolve `what is testing` / `playwright` / `curl` / `postman`; `npm run check` green 1589/1589; commit `f27a23f`). Previously: 2026-11/30 (sidebar IA reorder — `My work` nav group moved above `Labs` in the desktop sidebar; `npm run check` green 1588/1588; commit `7f2f5a9`). Previously: 2026-11/30 (search suggest-terms follow-up added — empty-search suggestions (`beginner`, `bug hunt`, `clean mode`, `api testing`); `npm run check` green 1588/1588; commit `c960f8c`). Previously: 2026-11/30 (getting-started step rewrite — dead "requirements" reference replaced with practice-shop cart walk; `npm run check` green 1585/1585; commit `dddb5ee`). Previously: 2026-11/30 (stale brand retirement in beginner content — "Aster Market" → "Meridian Outfitters" + content regression test; `npm run check` green 1585/1585; commit `8ed7414`). Previously: 2026-11/30 (first-hunt Step 0 clean-mode tour added — `FirstHuntTour` on bug-hunt scenario pages; `npm run check` green 1584/1584; commit `1331e8c`). Previously: 2026-11/29 (QA glossary increment — `/guides/glossary` route, glossary search indexing, GLOSSARY_TERMS with QA keywords; `npm run check` green 1582/1582; commit `b3f4d08`). Previously: 2026-11/29 (QA foundations on-ramp increment — `guide-qa-foundations` + home "New to QA? Start here" block added; `npm run check` green 1577/1577; commit `748a151`). Previously: 2026-11/29 (first-visit unblock slice, §33 — sign-in credentials, above-the-fold start action, progress copy/legend and dev proxy fixed and verified; `npm run check` green 1576/1576; browser-verified via CDP; NOT deployed; commit `6cd67ec`, pushed). Previously: 2026-11/28 (new-visitor journey audit, §32 — `docs/new-user-journey-audit.md` added; documentation only, no application code changed). Previously: 2026-11/18 (F-021 release, §31 — `9e9d18e` on `main`, production deployment `9e5124a6-…` sourced at `9e9d18e`, `schema_version` 14, issue #16 closed; final UI/UX release, §30 — PR #13 merged `91ba58a`, deployment `1573feaf-…`; R4 in §26; copy correction in §27; `/shop` fix in  28; R1 in  22, R2 in  23, R2 follow-up in  24, R3 in  25). Previously: 2026-11/18 (final UI/UX audit closure verification,  29 — Firefox cross-browser matrix, 200 % reflow, reduced-motion, keyboard and programmatic a11y probes, staff-mode check, `.gitignore` for `docs/audit-screenshots/`).
+- **Last updated:** 2026-12-03 (homepage usability audit & improvements, §47 — glossary moved out of the beginner panel into a compact "Key terms" strip, new "How the lab works" section, "Your next step" raised above the fold, `/guides/glossary` de-orphanned; `npm run check` green 1647/1647; `npm run build` clean; audit record `docs/homepage-usability-audit-and-improvements.md`; uncommitted, NOT deployed). Previously: 2026-12/01 (full-phrase search coverage added — `SEARCH_PHRASE_ALIASES` concept aliases resolve `what is testing` / `playwright` / `curl` / `postman`; `npm run check` green 1589/1589; commit `f27a23f`). Previously: 2026-11/30 (sidebar IA reorder — `My work` nav group moved above `Labs` in the desktop sidebar; `npm run check` green 1588/1588; commit `7f2f5a9`). Previously: 2026-11/30 (search suggest-terms follow-up added — empty-search suggestions (`beginner`, `bug hunt`, `clean mode`, `api testing`); `npm run check` green 1588/1588; commit `c960f8c`). Previously: 2026-11/30 (getting-started step rewrite — dead "requirements" reference replaced with practice-shop cart walk; `npm run check` green 1585/1585; commit `dddb5ee`). Previously: 2026-11/30 (stale brand retirement in beginner content — "Aster Market" → "Meridian Outfitters" + content regression test; `npm run check` green 1585/1585; commit `8ed7414`). Previously: 2026-11/30 (first-hunt Step 0 clean-mode tour added — `FirstHuntTour` on bug-hunt scenario pages; `npm run check` green 1584/1584; commit `1331e8c`). Previously: 2026-11/29 (QA glossary increment — `/guides/glossary` route, glossary search indexing, GLOSSARY_TERMS with QA keywords; `npm run check` green 1582/1582; commit `b3f4d08`). Previously: 2026-11/29 (QA foundations on-ramp increment — `guide-qa-foundations` + home "New to QA? Start here" block added; `npm run check` green 1577/1577; commit `748a151`). Previously: 2026-11/29 (first-visit unblock slice, §33 — sign-in credentials, above-the-fold start action, progress copy/legend and dev proxy fixed and verified; `npm run check` green 1576/1576; browser-verified via CDP; NOT deployed; commit `6cd67ec`, pushed). Previously: 2026-11/28 (new-visitor journey audit, §32 — `docs/new-user-journey-audit.md` added; documentation only, no application code changed). Previously: 2026-11/18 (F-021 release, §31 — `9e9d18e` on `main`, production deployment `9e5124a6-…` sourced at `9e9d18e`, `schema_version` 14, issue #16 closed; final UI/UX release, §30 — PR #13 merged `91ba58a`, deployment `1573feaf-…`; R4 in §26; copy correction in §27; `/shop` fix in  28; R1 in  22, R2 in  23, R2 follow-up in  24, R3 in  25). Previously: 2026-11/18 (final UI/UX audit closure verification,  29 — Firefox cross-browser matrix, 200 % reflow, reduced-motion, keyboard and programmatic a11y probes, staff-mode check, `.gitignore` for `docs/audit-screenshots/`).
 
 ## 2. Product principles
 
@@ -4759,3 +4759,124 @@ GitHub issue #16 (audit finding F-021, audit P2) is closed.
   (`npm run check && npm run build && npx wrangler pages deploy dist`) only with explicit
   approval.
 
+## 47. Homepage usability audit & improvements (2026-12-03)
+
+- **Context:** homepage-specific usability pass per the maintainer brief — audit `/` as a
+  first-time visitor (5s/30s/2min test, visitor types A/B/C, the five success questions), then
+  implement the highest-value verified homepage-only improvements, test the entry journey, and
+  document. Full record: **`docs/homepage-usability-audit-and-improvements.md`**. Baseline captured
+  against **production** (https://qa-practice-lab.pages.dev, `/api/health` → `schemaVersion: "14"`)
+  with headless Chrome over raw CDP, fresh unauthenticated profile, 1440/1024/390/360 px × light/dark,
+  fold + full-page screenshots — **8/8 configs 0 px overflow**, page heights 3072 / 3153 / 4898 /
+  5188. Production was read-only; no production data, scoring or seeded defect was touched.
+- **Findings (prioritised):** **H1** the beginner panel embedded the full 12-term glossary with long
+  explanations (≈1,100 px desktop / ≈2,170 px mobile) — the page's largest block — pushing "Your next
+  step" to **y=1,742 (desktop) / y=3,244 (mobile), below the fold at every width**; **H2** no section
+  explained the learning loop (read → run → report → deterministic /100 score + verdict + discovery),
+  so *what happens after my first activity* was never answered on the homepage; **M1**
+  `/guides/glossary` was orphaned — no inbound UI link anywhere in the app (only the search/command
+  palette); **M2** curriculum y=2,150 and catalogue y=2,651 desktop (y=4,025 / y=4,592 mobile);
+  **L1** hard-coded "All 12 tracks"; **L2** "planned vs listed" jargon decodable only via the
+  glossary. Verified passes: hero (Q1), beginner panel (Q3), alt entries + catalogue (Q5).
+- **Implemented (homepage only; three files changed):**
+  1. `src/features/guides/GlossaryList.tsx` — optional `compact` prop (term + one-line definition;
+     the long `explanation` paragraphs stay on `/guides/glossary`; default behaviour and the glossary
+     page/tests untouched).
+  2. `src/styles/components.css` — `.glossary-list[data-compact='true']` responsive grid
+     (`repeat(auto-fill, minmax(19rem, 1fr))` → **3 columns at 1440, 1 column at 360**), hairline
+     cell rules instead of full-width row rules.
+  3. `src/pages/DashboardPage.tsx` — glossary moved out of the beginner panel into a new trailing
+     **Key terms** section (compact list + "Open the full glossary" → `/guides/glossary`); a one-line
+     glossary link added inside the beginner panel ("Not sure what a term means? All 12 lab terms are
+     defined in the glossary.") fixing M1 from the top of the page; `NextStepPanel` moved directly
+     under the beginner panel (JSX order only — no logic change); new **How the lab works** section
+     (three `mode-steps` matching `/practice` wording: Read → foundations guide; Run → seeded-defect
+     deterministic practice app, hints never lower your score, "Pick from the {availability.ready}
+     exercises ready today" → `/scenarios`; Report → deterministic /100 + verdict band + separate
+     discovery → `/about#evaluation`); "All 12 tracks" → `All {learningTracks.length} tracks`.
+  - **Preserved verbatim (2026-12-02 work):** hero H1, counts description, hero CTAs, beginner CTAs
+    (measured unchanged at y=490 desktop / y=775+829 mobile), `NextStepPanel` recommendation logic +
+    persistence note + issue-#20 alternative entries, curriculum and catalogue content, navigation,
+    routes, scoring, seeded defects, every non-homepage page.
+- **Verification:** `npm run check` green (lint, typecheck ×3, **1647/1647 tests, 88 files**);
+  `npm run build` clean (entry `index-BJfoslpI.js`, 475.22 kB / gzip 145.52 kB). Same probe against
+  the local build (`npm run preview`, local D1 health ok): **0 px overflow in all 8 configs**; page
+  heights **2662 / 2854 / 4328 / 4438** (−410 / −299 / −570 / −750); "See the full path"
+  **1,742 → 676** desktop and **3,244 → 1,103** mobile; "Open the exercise" **1,906 → 840** — now
+  inside the 900 px desktop fold; curriculum 2,150 → 1,367; catalogue 2,651 → 1,868; section order
+  after: Hero → New to QA → Your next step → How the lab works → Curriculum → Scenario catalogue →
+  Key terms → footer. Compact glossary 12 rows (3 cols @1440, 1 col @360) in both themes; computed
+  contrast on both themes × 1440/360 — every sampled surface ≥ **6.25:1** (WCAG AA), dark workspace
+  palette applied. **Entry journey: all 21 distinct homepage links render their destination `h1` with
+  0 px overflow**, including `/guides/glossary` (h1 "Glossary") and `/about#evaluation` (hash target
+  found, scrolled to viewport top 111 px). Screenshots and probe scripts live outside the repo in
+  `/tmp/opencode/homepage-audit/` (`before-*` = production, `after-*` = local build, 8 configs ×
+  light/dark × fold/full).
+- **Documentation:** `docs/homepage-usability-audit-and-improvements.md` (method, section-by-section
+  evaluation, visitor tests, findings H1–L2, before/after evidence, follow-ups).
+- **Not done:** no deploy, no push, no commit; pre-existing untracked audit docs
+  (`docs/live-production-ux-audit-2026-12-02.md` + folder) preserved; recorded follow-ups not
+  implemented (out of homepage scope): link the glossary from `GuidesPage`, explain "planned vs
+  listed" in the curriculum meta, reconsider the hero "Find a scenario" CTA wording (destination h1 is
+  "Exercises"), order the curriculum preview by difficulty.
+- **Next action:** maintainer review of the three changed files + the audit doc; commit and release
+  (`npm run check && npm run build && npx wrangler pages deploy dist`) only with explicit approval.
+
+
+## 48. Homepage Pass 3 — UX and Learning Journey Improvement (2026-12-07)
+
+- **Context:** maintainer brief “Homepage UX and Learning Journey Improvement, Pass 3” — follow-up to
+  §47 (2026-12-03 homepage usability audit & improvements). Homepage-scoped: desktop content
+  width/centring (§2 — re-verified this pass at 1280/1440/1920/2048 via CDP; content centred, 0 px
+  overflow, no change needed), one dominant beginner action with a clearly-labelled route for
+  experienced testers (§3), foundations-before-first-bug-hunt recommendation for genuinely new
+  learners (§4), simplified “How the lab works” (§5), beginner-friendly recommended-activity wording
+  (§6), curriculum counts (§7), planned-vs-available (§8), hero learning-value framing (§9), sidebar
+  grouping (§10) and glossary container-aware columns (§11) — of which the first nine are
+  homepage-scoped and implemented here; remaining sections (§13–§14 journey tests, §14 responsive
+  matrix, §15 docs) tracked as follow-ups. Full record:
+  **`docs/homepage-usability-audit-and-improvements.md` §12**.
+- **Implemented (homepage only, two source files + tests):**
+  1. `src/pages/DashboardPage.tsx` — hero H1 kept; lead now leads with learning value (“Learn testing
+     fundamentals, practise with realistic applications, and develop the skills to find and report
+     software bugs.”) + data-driven stats (“{learningTracks.length} learning tracks, {availability.ready}
+     exercises ready to practise now, and {guides.length} practical guides”); CTA hierarchy: primary
+     “Start the foundations guide” → `/guides/guide-qa-foundations`, secondary “Browse exercises” →
+     `/scenarios` (hero “Browse tracks” CTA retired — tracks still reachable via Curriculum).
+     Beginner panel start actions renamed/dest-tagged: “Start the foundations guide” →
+     `/guides/guide-qa-foundations`, “Start the first bug hunt” → `/scenarios/manual-cart-add-quantity`.
+     “How the lab works” rewritten 4 steps → 3 experiences (Learn / Practise / Find and report bugs)
+     keeping scoring scoping inside the section (“Not every activity is scored the same way … out of
+     100 …”). Curriculum section description now states real meaning of counts (“ready now (startable
+     today) / listed / planned”).
+  2. `src/features/dashboard/NextStepPanel.tsx` — new-learner branch: first recommended path item
+     (`position === 1`) not started → panel recommends “Start with the foundations guide” (kicker
+     “Start here · Step 0”, Tag “Recommended”, note re foundations-before-first-hunt, CTAs “Start the
+     foundations guide” / “Start the first bug hunt”). Hunt branch copy: not-started → “Start this bug
+     hunt”; in-progress → “Resume exercise”. No invented prerequisites — branch keys on “no hunt
+     started on the recommended path”; guide-completion tracking is not yet tracked.
+- **Tests:** `tests/pages/homepage.test.tsx` — hero/beginner/how-it-works/terminology/curriculum
+  assertions updated; new describe block `homepage “Your next step” — beginner recommendation and
+  status vocabulary` (vi.mocked `useProgress`: foundations-first recommendation, optional first bug
+  hunt, resume vs start wording, never “In progress” for not-started). `tests/pages/guides-page.test.tsx`
+  glossary-row regex fixed for current `data-discover` markup. Full gate green: **1675/1675 tests
+  (90 files), lint ✅, typecheck ✅ (all three tsconfigs), build ✅** — `npm run check` and
+  `npm run build` both green at 2026-12-07. (This pass also wired the new untracked test files into
+  `tsconfig.app.json` include + `tsconfig.functions.json` exclude — the functions project has no `jsx`
+  setting and was type-checking the new `.tsx` tests, which was breaking `npm run check`.)
+- **Verification:** `npm run check` ✅ (1675/1675, 90 files) and `npm run build` ✅ (clean; main entry
+  `index-y6zuYzBA.js`, 477.60 kB / gzip 146.06 kB) at 2026-12-07. Local dev servers restarted after the
+  environment restart (`npm run dev:web` :5173, `npm run dev:api` :8788); frontend + `/api/health`
+  healthy after relaunch.
+- **Not done / remaining:** sidebar grouping (§10), glossary container-aware columns (§11), journey
+  tests + responsive/a11y matrix (§13–§14), and final acceptance probes (§15) are follow-ups; docs
+  records appended (§47–§48); no deploy, no push, no commit, no production data change.
+- **Next action:** continue Pass 3 follow-ups (sidebar grouping, glossary columns, journey tests,
+  responsive/a11y matrix) or maintainer review of this pass.
+
+- **Fresh verification (2026-12-07, this pass):** after the environment restart wiped the original
+  `/tmp/opencode/homepage-audit` artefacts, recreated the raw-CDP responsive probe
+  (`/tmp/opencode/homepage-audit/cdp-probe.mjs`) and re-ran the full matrix — widths
+  360/390/768/1024/1280/1440/1920/2048 × light/dark, **0 px horizontal overflow at all 16 configs**;
+  desktop content column inside the main area after the 240 px sidebar; “Your next step” at
+  y=676 (desktop, in fold); single H1 with expected text; 0 missing img alt; 0 text-less buttons.

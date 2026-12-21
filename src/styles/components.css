@@ -1319,6 +1319,26 @@
   color: var(--ink-strong);
 }
 
+/* Compact reference strip (dashboard "Key terms"): one line per term, flowed
+   into as many columns as the content column allows, with a hairline under
+   each cell instead of the full-width row rules. The long-form explanations
+   stay on /guides/glossary. */
+.glossary-list[data-compact='true'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  column-gap: 2rem;
+}
+
+.glossary-list[data-compact='true'] .glossary-item {
+  padding: 0.5rem 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.glossary-list[data-compact='true'] .glossary-item dd {
+  max-width: none;
+}
+
 .concept-item dt {
   flex: 0 0 auto;
   color: var(--ink-strong);
