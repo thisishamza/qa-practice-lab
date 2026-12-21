@@ -365,6 +365,101 @@ describe('homepage exercise terminology consistency', () => {
   })
 })
 
+describe('homepage link journeys and accessibility guards', () => {
+  // Same route table as src/app/App.tsx (static routes + one dynamic segment).
+  // A homepage link to a missing route would send a first-time visitor to the
+  // 404 page — this test catches that before it ships.
+  const ROUTE_PATTERNS = [
+    '/',
+    '/tracks',
+    '/tracks/:trackId',
+    '/scenarios',
+    '/scenarios/:scenarioId',
+    '/guides',
+    '/guides/glossary',
+    '/guides/:guideId',
+    '/api-reference',
+    '/api-lab',
+    '/database',
+    '/database/playground',
+    '/database/exercises/:exerciseId',
+    '/contract',
+    '/contract/validate',
+    '/contract/compare',
+    '/contract/consumer',
+    '/contract/exercises/:exerciseId',
+    '/performance',
+    '/performance/workspace',
+    '/performance/exercises/:exerciseId',
+    '/security',
+    '/security/demos',
+    '/security/exercises/:exerciseId',
+    '/microservices',
+    '/microservices/simulator',
+    '/microservices/exercises/:exerciseId',
+    '/progress',
+    '/practice',
+    '/shop',
+    '/shop/products/:slug',
+    '/cart',
+    '/checkout',
+    '/orders/:reference',
+    '/login',
+    '/account',
+    '/account/orders',
+    '/account/orders/:reference',
+    '/admin/inventory',
+    '/about',
+  ]
+
+  function matchesRoute(path: string): boolean {
+    const actual = path.split('/').filter(Boolean)
+    return ROUTE_PATTERNS.some((pattern) => {
+      const expected = pattern.split('/').filter(Boolean)
+      if (expected.length !== actual.length) return false
+      return expected.every(
+        (segment, index) =>
+          segment === actual[index] || (segment.startsWith(':') && actual[index].length > 0),
+      )
+    })
+  }
+
+  it('routes every internal homepage link to a defined page', () => {
+    const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1])
+    const internal = [...new Set(hrefs)]
+    expect(internal.length).toBeGreaterThanOrEqual(8)
+    for (const href of internal) {
+      const path = href.split('#')[0].split('?')[0]
+      expect(matchesRoute(path), `homepage link "${href}" does not match any app route`).toBe(true)
+    }
+    expect(internal).toContain('/guides/guide-qa-foundations')
+    expect(internal).toContain('/scenarios')
+    expect(internal).toContain('/guides/glossary')
+    expect(internal).toContain('/about#evaluation')
+  })
+
+  it('keeps a single h1 and accessible image/link/button text', () => {
+    const h1s = html.match(/<h1[\s>]/g) ?? []
+    expect(h1s.length).toBe(1)
+
+    for (const match of html.matchAll(/<img\b[^>]*>/g)) {
+      expect(match[0], `image without alt: ${match[0].slice(0, 80)}`).toMatch(/\balt=/)
+    }
+    for (const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const attrs = match[1]
+      const text = stripTags(match[2])
+      const labelled = /aria-label="[^"]+"/.test(attrs)
+      expect(labelled || text.length > 0, `link without accessible name: ${match[0].slice(0, 80)}`).toBe(true)
+    }
+    for (const match of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+      const attrs = match[1]
+      const text = stripTags(match[2])
+      const labelled = /aria-label="[^"]+"/.test(attrs)
+      expect(labelled || text.length > 0, `button without accessible name: ${match[0].slice(0, 80)}`).toBe(true)
+    }
+  })
+})
+
 describe('homepage "Your next step" — beginner recommendation and status vocabulary', () => {
   it('recommends the foundations guide as the starting action for a new learner', () => {
     useProgressMock.mockReturnValue(readyStateFor('hunt-cart-001'))

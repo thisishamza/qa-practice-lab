@@ -400,3 +400,33 @@ Final acceptance items from the Pass 3 brief, with current status:
   remaining journey/a11y matrix (§13–§14) are follow-ups.
 
 ---
+
+## 13. Follow-up completion (2026-12-08)
+
+Committed and pushed to `main` as `77e3e7b`, with the remaining Pass 3 follow-ups in the
+2026-12-08 maintenance pass:
+
+- **Guides index → glossary (Pass 2 follow-up §10.1):** confirmed live in `GuidesPage.tsx` —
+  the full glossary is linked from a "Reference" row using the guide-card pattern, pinned by
+  `tests/pages/guides-page.test.tsx`.
+- **Sidebar grouping (§10):** confirmed in the navigation model — five labelled groups
+  (Learn / Practice / Tools / My progress / Practice store) rendered by `Sidebar` and
+  `MobileNav`, with the staff Inventory entry scoped to the Practice store. Added regression
+  coverage in `tests/lib/navigation-drift.test.tsx` (group headings, every destination, active
+  state, collapsed `aria-label`/`title`).
+- **Glossary container-aware columns (§11):** the compact homepage strip now uses
+  `repeat(auto-fill, minmax(min(19rem, 100%), 1fr))` and wraps term + definition on narrow
+  columns, so it follows its container width without overflow at 320 px. Measured columns:
+  1 @ 320/360, 2 @ 768/1024, 3 @ 1440.
+- **Journey and accessibility tests (§13–§14):** `tests/pages/homepage.test.tsx` now checks that
+  every internal homepage link resolves to a route in the app route table (including
+  `/guides/guide-qa-foundations`, `/scenarios`, `/guides/glossary`, `/about#evaluation`), that
+  the page keeps one `h1`, and that images/links/buttons have accessible names.
+- **Verification (2026-12-08):** `npm run check` green **1679/1679** (90 files); `npm run build`
+  clean; `npm run prerender` rendered all 21 public routes (Playwright loaded from
+  `PLAYWRIGHT_PATH`, cached Chromium auto-detected); headless Chromium probe of the homepage at
+  320/360/768/1024/1440 × light/dark — 0 px overflow at all 10 configs, 1 `h1`, glossary columns
+  1/1/2/2/3.
+- **Still open (not blocking):** guide-completion tracking (the foundations-first recommendation
+  is derived from "first recommended hunt not started"); hero CTA wording measured before changing;
+  full WCAG audit outside the homepage still rests on the earlier pass-2 checks.

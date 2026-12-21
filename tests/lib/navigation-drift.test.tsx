@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement, type ReactElement } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { navGroups } from '../../src/lib/navigation'
+import { Sidebar } from '../../src/components/layout/Sidebar'
 import { NotFoundPage } from '../../src/pages/NotFoundPage'
 import { TracksPage } from '../../src/pages/TracksPage'
 import { GuidesPage } from '../../src/pages/GuidesPage'
@@ -156,6 +157,46 @@ describe('primary nav ↔ page heading drift (issue #23)', () => {
       expect(heading).toContain(item.label)
     })
   }
+
+  it('renders the sidebar in the same groups as the navigation model', () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        AuthContext.Provider,
+        { value: GUEST_AUTH },
+        createElement(MemoryRouter, { initialEntries: ['/api-lab'] }, createElement(Sidebar, { collapsed: false, onToggleCollapsed: () => {} })),
+      ),
+    )
+    const headings = [...html.matchAll(/class="side-nav-heading"[^>]*>([\s\S]*?)<\/p>/g)].map(
+      (match) => match[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim(),
+    )
+    expect(headings).toEqual(navGroups.map((group) => group.label))
+    // Every primary destination renders once, with the active route marked.
+    const decoded = html.replace(/&amp;/g, '&')
+    for (const group of navGroups) {
+      for (const item of group.items) {
+        expect(decoded).toContain(`href="${item.to}"`)
+        expect(decoded).toContain(item.label)
+      }
+    }
+    const active = html.match(/<a[^>]*aria-current="page"[^>]*>([\s\S]*?)<\/a>/)
+    expect(active).not.toBeNull()
+    expect(active![0]).toContain('href="/api-lab"')
+    expect(html).toContain('href="/about"')
+  })
+
+  it('names collapsed sidebar links for assistive tech', () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        AuthContext.Provider,
+        { value: GUEST_AUTH },
+        createElement(MemoryRouter, { initialEntries: ['/'] }, createElement(Sidebar, { collapsed: true, onToggleCollapsed: () => {} })),
+      ),
+    )
+    // Collapsed: visible labels are hidden by CSS, so each link keeps its
+    // accessible name via aria-label and title.
+    expect(html).toMatch(/<a[^>]*aria-label="API Lab"[^>]*title="API Lab"[^>]*>/)
+    expect(html).toContain('aria-label="Expand sidebar"')
+  })
 
   it('gives every non-deep-link primary nav item a rendered drift case', () => {
     const covered = new Set(checks.map((c) => c.item.label))

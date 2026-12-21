@@ -90,9 +90,47 @@ function startServer() {
 }
 
 const pw = await loadPlaywright()
-const browser = await pw.chromium.launch(
-  process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {},
-)
+
+// Resolve the Chromium binary: explicit env var, Playwright's own default,
+// then any cached chromium-* build under the Playwright browsers directory
+// (the npx Playwright version can differ from the cached browser build).
+function chromiumCandidates() {
+  const candidates = []
+  if (process.env.CHROMIUM_EXECUTABLE_PATH) candidates.push(process.env.CHROMIUM_EXECUTABLE_PATH)
+  const cacheDir =
+    process.env.PLAYWRIGHT_BROWSERS_PATH ??
+    path.join(process.env.HOME ?? process.env.USERPROFILE ?? '', '.cache', 'ms-playwright')
+  try {
+    const versions = fs
+      .readdirSync(cacheDir)
+      .filter((name) => /^chromium-\d+$/.test(name))
+      .sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]))
+    for (const version of versions) {
+      candidates.push(path.join(cacheDir, version, 'chrome-linux64', 'chrome'))
+    }
+  } catch {
+    // no cache directory — keep the default resolution
+  }
+  return candidates
+}
+
+async function launchBrowser() {
+  try {
+    return await pw.chromium.launch()
+  } catch (error) {
+    for (const executablePath of chromiumCandidates()) {
+      if (!fs.existsSync(executablePath)) continue
+      try {
+        return await pw.chromium.launch({ executablePath })
+      } catch {
+        // try the next cached build
+      }
+    }
+    throw error
+  }
+}
+
+const browser = await launchBrowser()
 const server = await startServer()
 const port = server.address().port
 const results = []
