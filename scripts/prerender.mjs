@@ -5,7 +5,29 @@
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
-import pw from '/home/muhammad-hamza/.npm/_npx/86170c4cd1c5da32/node_modules/playwright/index.js'
+// Playwright is not a project dependency (it is a large dev-only tool). Load it
+// from the project when installed, else from PLAYWRIGHT_PATH. Run with:
+//   npm run prerender
+// Optional: CHROMIUM_EXECUTABLE_PATH overrides the browser binary.
+async function loadPlaywright() {
+  const candidates = [
+    'playwright',
+    process.env.PLAYWRIGHT_PATH,
+    process.env.PLAYWRIGHT_PATH ? path.join(process.env.PLAYWRIGHT_PATH, 'index.js') : null,
+  ].filter(Boolean)
+  for (const candidate of candidates) {
+    try {
+      const mod = await import(candidate)
+      return mod.default ?? mod
+    } catch {
+      // try the next candidate
+    }
+  }
+  throw new Error(
+    'Playwright is not installed. Install it (npm i -D playwright && npx playwright install chromium) ' +
+      'or set PLAYWRIGHT_PATH to the playwright package entry file, then run npm run prerender.',
+  )
+}
 
 const distDir = path.resolve(process.cwd(), 'dist')
 const routes = [
@@ -19,6 +41,16 @@ const routes = [
   { route: '/progress', output: 'progress.html' },
   { route: '/practice', output: 'practice.html' },
   { route: '/api-reference', output: 'api-reference.html' },
+  { route: '/api-lab', output: 'api-lab.html' },
+  { route: '/guides/glossary', output: 'guides/glossary.html' },
+  { route: '/database', output: 'database.html' },
+  { route: '/contract', output: 'contract.html' },
+  { route: '/contract/validate', output: 'contract/validate.html' },
+  { route: '/contract/compare', output: 'contract/compare.html' },
+  { route: '/contract/consumer', output: 'contract/consumer.html' },
+  { route: '/performance', output: 'performance.html' },
+  { route: '/security', output: 'security.html' },
+  { route: '/microservices', output: 'microservices.html' },
 ]
 
 const MIME = {
@@ -57,9 +89,10 @@ function startServer() {
   })
 }
 
-const browser = await pw.chromium.launch({
-  executablePath: '/home/muhammad-hamza/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
-})
+const pw = await loadPlaywright()
+const browser = await pw.chromium.launch(
+  process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {},
+)
 const server = await startServer()
 const port = server.address().port
 const results = []
@@ -71,7 +104,9 @@ try {
       await page.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: 'load', timeout: 30000 })
       await page.waitForTimeout(1800)
       const html = await page.content()
-      fs.writeFileSync(path.join(distDir, output), html)
+      const outputPath = path.join(distDir, output)
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true })
+      fs.writeFileSync(outputPath, html)
       results.push({ route, output, bytes: html.length, hasDoctype: /<!doctype/i.test(html) })
     } finally {
       await page.close()

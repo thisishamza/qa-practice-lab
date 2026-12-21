@@ -66,6 +66,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://qa-practice-lab.pages.dev/contract</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://qa-practice-lab.pages.dev/contract/validate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://qa-practice-lab.pages.dev/contract/compare</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://qa-practice-lab.pages.dev/contract/consumer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://qa-practice-lab.pages.dev/performance</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

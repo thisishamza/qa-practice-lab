@@ -22,7 +22,8 @@
     "db:migrate:local": "wrangler d1 migrations apply qa-practice-lab-db --local",
     "db:migrations:list": "wrangler d1 migrations list qa-practice-lab-db --local",
     "db:cleanup:local": "wrangler d1 execute qa-practice-lab-db --local --file=db/maintenance/cleanup.sql",
-    "db:reset:local": "wrangler d1 execute qa-practice-lab-db --local --file=db/maintenance/reset-local.sql"
+    "db:reset:local": "wrangler d1 execute qa-practice-lab-db --local --file=db/maintenance/reset-local.sql",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
     "@cfworker/json-schema": "^4.1.6",
