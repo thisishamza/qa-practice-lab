@@ -2,10 +2,7 @@
 
 > **Production:** https://qa-practice-lab.pages.dev (final phase RELEASED 2026-11-17; Cloudflare Pages project `qa-practice-lab`, D1 `qa-practice-lab-db`, `schema_version` 14). Deployment `18db4007-3165-4cc1-a6e7-a0d26b1f8e81`, source commit `981176a` (application code identical to merged PR #12 commit `e11f66e`). Previously Phase 7 (PR #11, deployment `47680bf9`, source `8000b77`), Phase 6 (PR #10, deployment `2c32a721`, source `eeded31`) and Phase 5 (PR #8, deployment `aaa0e2a6`). The final-phase release was executed with maintainer authorization on 2026-11-17: verified pre-migration export → migration `0014_final_phase_lab.sql` applied to production D1 → Pages deploy → production acceptance (see `PROJECT_STATE.md` §20; one pre-existing defect found — `/api-reference` horizontal overflow at 375 px, recorded as F10, not fixed; **F10 disposition (2026-11-17): accepted by maintainer as a pre-existing maintenance defect; no CSS change and no redeploy. Retain for necessary maintenance only**; release documentation pushed to `origin/main` as `a936017`).
 
-A safe, phased practice environment for software testing. The project is being built one
-verifiable slice at a time; **Phases 1 and 2 are implemented, the Phase 2.5 UI redesign
-(M1–M8) is complete and merged, and Phase 3 (commerce practice application) is implemented,
-verified, merged to `main` (PR #4) and deployed to production**.
+A safe, practice environment for software testing. **All planned feature phases (1–7 and the final performance/security/microservices phase) are complete, merged to `main` and deployed to production.**
 
 Phase 1 proves the full local stack: a React + TypeScript shell, a Hono API running on Cloudflare
 Pages Functions, and a Cloudflare D1 database checked through `GET /api/health`.
@@ -22,17 +19,17 @@ seed data (`schema_version` 10), a `/api/v1` catalogue API with search, a workin
 storefront, a session-based cart with server-calculated totals, a practice checkout that places
 a simulated order in one atomic database transaction with idempotency protection, synthetic
 customer sign-in, staff-only inventory management with exactly-once cancellation, a
-ten-hunt bug-hunt program wired into the scenario catalogue, and the hardening & exit
-milestone (rate limits, bounded cleanup sweeps, a local demo-data reset, and the Phase 3
+ten-hunt bug-hunt program wired into the scenario catalogue, and the hardening & exit (rate limits, bounded cleanup sweeps, a local demo-data reset, and the Phase 3
 exit audit in `docs/phase-3-exit-audit.md`).
 
-The storefront is the first real practice surface, and ten of its behaviours are now
-reproducible defects for controlled bug-hunt practice (see
-[Bug-hunt mode](#bug-hunt-mode-p3-m8)). Other catalog scenarios remain placeholders. Progress is
+The storefront is the first real practice surface, and ten of its behaviours are reproducible
+defects for controlled bug-hunt practice (see [Bug-hunt mode](#bug-hunt-mode-p3-m8)); later
+phases add more wired hunts across API, database, contract, performance, security and event
+testing (34 hunts in total). Some catalog scenarios remain placeholders. Progress is
 tracked server-side only for the practice session (or, when signed in, for the synthetic training
 account) — there is **no permanent learner account persistence**: guest progress expires with the
-practice session and never transfers to an account. No performance runner or security
-challenge exists yet; the SQL database-testing lab shipped in Phase 6. Phase 4 (Learning & Bug-Hunt Intelligence — progressive
+practice session and never transfers to an account. The SQL, contract, performance, security and
+microservices labs are implemented; see their sections below. Phase 4 (Learning & Bug-Hunt Intelligence — progressive
 hints, structured bug reports with deterministic evaluation, and real progress tracking) is merged
 to `main` (PR #5) and deployed to production; the Phase 4 scope includes:
 P4-M1 WP1 (learner-safe curriculum metadata on the bug-hunt scenarios),
@@ -182,7 +179,7 @@ necessary bug fixes and maintenance remain.**
 | `/tracks` | Browse the twelve testing disciplines |
 | `/tracks/:trackId` | Objectives, getting-started steps, guide link, listed scenarios |
 | `/scenarios` | Search and filter every scenario by track, difficulty, mode, status, category, and hunt availability |
-| `/scenarios/:scenarioId` | Scenario objectives, prerequisites, related guides, availability; the ten wired hunt scenarios carry a live bug-hunt launch panel (and the structured report form while the hunt is active) |
+| `/scenarios/:scenarioId` | Scenario objectives, prerequisites, related guides, availability; the wired bug-hunt scenarios carry a live bug-hunt launch panel (and the structured report form while the hunt is active) |
 | `/guides` | Guides grouped by discipline |
 | `/guides/:guideId` | Concepts, examples, steps, expected results, common mistakes, related exercises |
 | `/progress` | Real progress dashboard: per-hunt status, attempts/reports, discovery (finding-check only), best/average score, recent submissions, guest vs signed-in durability note |
@@ -737,7 +734,7 @@ Wiring both directions: wired scenario pages carry a **Bug-hunt exercise** launc
 `/practice` lists the hunts with start/switch/reset and the same report panel for the active
 hunt (submission persists the report, evaluates it and offers a markdown download); the scenario
 catalogue cards show a **Bug-hunt exercise** badge,
-the status filter includes `Ready`, and `/scenarios?hunt=available` deep-links the ten wired
+the status filter includes `Ready`, and `/scenarios?hunt=available` deep-links the wired
 scenarios.
 
 **Bug-hunt mode — learner-facing summary.** Starting a hunt puts *your browser session only*
@@ -892,7 +889,7 @@ build limits, D1 daily reads/writes and per-invocation query limits). Do not add
 
 ## Known constraints
 
-- Most catalog scenarios are placeholders. The ten wired hunt scenarios are runnable
+- Most catalog scenarios are placeholders. The 34 wired hunt scenarios are runnable
   bug-hunt exercises (see above); hunt attempts and submitted bug reports persist
   server-side (session-scoped) and are evaluated by the deterministic §6.4
   rubric — the report form and evaluation feedback ship in the P4-M2 WP2 UI and the
